@@ -21,11 +21,24 @@ For each review question, apply an explicit project rule wherever it governs tha
 
 For example, this repository's `AGENTS.md` governs casing and the `m_` and `g_` prefixes. Apply those rules before the upstream naming suggestions and still check uncovered questions such as confusingly similar names. Apply Qt-first APIs where appropriate, and inspect QObject parent ownership, thread affinity, connection type and receiver context when judging lifetime.
 
-## Check applicable chapters
+## Run four parallel read-only reviews
 
-1. Read the target and trace affected contracts, success and failure paths, ownership and lifetime, and shared state. For headers or public APIs, inspect representative consumers and build or platform constraints.
-2. Work through the checklist chapter by chapter across the target. Apply the type, bounds and lifetime checks across all chapters. Use the checklist prompts to identify applicable rules and verify findings against actual paths and inputs. Track each chapter as checked, inapplicable, or limited by missing evidence. Honor an explicit topic-only review and disclose any incomplete scope.
-3. Optional compiler diagnostics or static analysis can corroborate a finding when the target's build flags are available. Verify diagnostics against the source and project rules. Document the checks you actually ran, and keep tentative findings out of the issue list.
+The main agent starts four subagents, one per chapter group. Start all four before waiting for results. If concurrency is limited, start as many as possible and launch the remaining reviews as slots free up.
+
+1. `P / I / F`
+2. `C / R / GSL`
+3. `ES / Con / T / SL / CPL`
+4. `Per / CP / E / SF / NL / Pro`
+
+Give each subagent the same target paths and Git versions, applicable project rules, checklist path, and any user-specified focus. Each subagent reviews its assigned chapters within that scope without modifying files or launching other agents. Trace affected contracts, success and failure paths, ownership and lifetime, and shared state. For headers and public APIs, inspect representative consumers and relevant build or platform constraints. Apply type, bounds, and lifetime checks across groups.
+
+Have each subagent return candidate findings with a code location, rule source, concrete scenario and consequence, and suggested fix. Record each assigned chapter as checked, inapplicable, or limited by missing evidence. The main agent covers `Enum`, `A`, and `NR` where applicable while the subagents work. For a topic-only review, apply the requested focus to all assignments and coverage.
+
+## Verify and consolidate findings
+
+After collecting the four results, the main agent merges duplicates and independently verifies each candidate against the reviewed source version, affected callers or execution paths, and the applicable project rule or guideline. Include only verified findings in the final report. If a subagent review cannot be obtained, the main agent checks that group where possible and reports any remaining coverage gap.
+
+Optional compiler diagnostics or static analysis can corroborate a finding when the target's build flags are available and the checks can run without modifying the repository. Verify diagnostics against the source and project rules. Document the checks actually run.
 
 ## Report
 
