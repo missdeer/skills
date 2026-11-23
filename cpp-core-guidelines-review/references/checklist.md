@@ -1,6 +1,6 @@
 # Review checklist by chapter
 
-Based on the repository's `CppCoreGuidelines.md`, dated Jun 14, 2026. Each prompt uses the project rule when one applies and the upstream guideline for points the project leaves open. Confirm exceptions, language-version assumptions, and framework constraints when a finding depends on them.
+Based on the [bundled C++ Core Guidelines](CppCoreGuidelines.md), dated Jun 14, 2026, from [upstream commit `5baf9fe252d034e8363217efc6e12c2215f2a442`](https://github.com/isocpp/CppCoreGuidelines/blob/5baf9fe252d034e8363217efc6e12c2215f2a442/CppCoreGuidelines.md). The [upstream license](CppCoreGuidelines.LICENSE) accompanies the copy. Each prompt uses the project rule when one applies and the upstream guideline for points the project leaves open. Confirm exceptions, language-version assumptions, and framework constraints when a finding depends on them.
 
 ## P — Philosophy
 

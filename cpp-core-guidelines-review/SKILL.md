@@ -5,7 +5,7 @@ description: "Review new or changed C++ code, staged changes, or specified C++ f
 
 # C++ Core Guidelines review
 
-Perform a read-only review. Use the [chapter checklist](references/checklist.md) to identify review questions and fallback rule IDs. When the original `CppCoreGuidelines.md` is present at the repository root, consult it for relevant exceptions, rationale, or individual rules requested by the user. If the original is unavailable, use the checklist and disclose the gap where it limits a conclusion.
+Perform a read-only review. Start with the [chapter checklist](references/checklist.md) to identify review questions and fallback rule IDs. To verify a rule's wording, exceptions, or rationale, or to review a user-requested rule, search the [bundled C++ Core Guidelines](references/CppCoreGuidelines.md) by rule ID (for example, `I.2:`) and read the relevant section. If the bundled copy is unavailable, use the checklist and disclose any resulting limitation on a conclusion.
 
 ## Select the review scope
 
@@ -30,7 +30,7 @@ The main agent starts four subagents, one per chapter group. Start all four befo
 3. `ES / Con / T / SL / CPL`
 4. `Per / CP / E / SF / NL / Pro`
 
-Give each subagent the same target paths and Git versions, applicable project rules, checklist path, and any user-specified focus. Each subagent reviews its assigned chapters within that scope without modifying files or launching other agents. Trace affected contracts, success and failure paths, ownership and lifetime, and shared state. For headers and public APIs, inspect representative consumers and relevant build or platform constraints. Apply type, bounds, and lifetime checks across groups.
+Give each subagent the same target paths and Git versions, applicable project rules, paths to the checklist and bundled guidelines, and any user-specified focus. Each subagent reviews its assigned chapters within that scope without modifying files or launching other agents. Trace affected contracts, success and failure paths, ownership and lifetime, and shared state. For headers and public APIs, inspect representative consumers and relevant build or platform constraints. Apply type, bounds, and lifetime checks across groups.
 
 Have each subagent return candidate findings with a code location, rule source, concrete scenario and consequence, and suggested fix. Record each assigned chapter as checked, inapplicable, or limited by missing evidence. The main agent covers `Enum`, `A`, and `NR` where applicable while the subagents work. For a topic-only review, apply the requested focus to all assignments and coverage.
 
