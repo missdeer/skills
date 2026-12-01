@@ -1,0 +1,4 @@
+interface:
+  display_name: "Firefox Browse"
+  short_description: "Browse Firefox pages with existing login cookies"
+  default_prompt: "Use $firefox-browse to read the requested page in my logged-in Firefox session."
