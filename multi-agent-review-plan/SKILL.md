@@ -26,6 +26,20 @@ If a statement requires code-shaped detail to explain or resolve, it is out of s
 
 **Breadth is a separate axis from the four categories above.** Within those categories, the plan covers only what the stated task actually requires. Content that does not trace back to the task's stated goal or acceptance criteria is out of scope **even when it is perfectly high-level** — this includes hypothetical edge cases, speculative failure modes, adjacent features, and capabilities designed for anticipated future needs. Belonging to one of the four permitted categories is necessary, not sufficient. The default answer to "should the plan also cover X?" is **no** unless X is required for the stated task to succeed.
 
+## Review Focus And Priority
+
+Adapt the [code review pyramid](../multi-agent-review-code/code_review_pyramid_zh_CN.svg) (CC BY-SA 4.0, @gunnarmorling) to decisions that must be settled before implementation. Start with contracts and direction, where later corrections cost more; do not import its code-level checklist.
+
+| Priority | Pyramid layer | Plan-level focus |
+|---|---|---|
+| 1 | API semantics → business contracts | Check the intended outcome, actors, scope, business rules, invariants, conceptual main / exception flows, and externally visible compatibility obligations. Keep capabilities minimal, sufficient, consistent, and unsurprising. Do not request interface definitions. |
+| 2 | Implementation semantics → technology and architecture | Check whether material technology choices and tradeoffs support those contracts; assess conceptual responsibilities, boundaries, ownership, dependencies, and interactions. Address security, reliability, consistency, performance, migration, or rollback only when they change a permitted high-level decision or business rule. |
+| 3 | Documentation → plan clarity | Check that existing in-scope decisions, assumptions, and rationale are understandable and mutually consistent. Clarify ambiguity that could change the outcome; do not demand more sections or implementation documentation. |
+| 4 | Tests → acceptance points | Check whether the stated acceptance points establish the intended business outcome and relevant business boundaries. Leave test cases, test strategy, tooling, and execution to implementation and code review. |
+| 5 | Code style → deferred | Exclude code style and implementation conventions. Do not raise prose preferences unless ambiguity affects an in-scope decision. |
+
+Concentrate review effort on the first two priorities. Clarity and acceptance checks support those decisions; they are not new scope categories or required plan sections. Classify findings by demonstrated impact, not pyramid layer: critical defects take precedence regardless of layer, then use pyramid priority within the same severity. The Hard Scope Contract remains authoritative.
+
 ## Execution Mode: Dual Review / Single-Review Fallback / Sub-Reviewer Bypass
 
 Before starting, determine which of the three scenarios applies to the agent currently executing this skill:
@@ -69,12 +83,13 @@ The prompt handed to each reviewer must stay **≤50 lines**, and must **never e
 Both reviewers use the same body, with only different prefix lines:
 
 ```
-Review the following high-level plan for correctness, coverage, and direction. On follow-up rounds, assess only the revised decisions, unresolved findings, and their effects on the rest of the plan, as described in the review focus. Review ONLY:
-  1. Technology selection - whether each material choice is suitable and whether its stated high-level tradeoffs are sound
-  2. High-level architecture - whether conceptual responsibilities, boundaries, ownership, dependencies, and interactions are coherent
-  3. Business direction and flow - whether the plan addresses the real need and covers realistic main / exception flows and conceptual state transitions
-  4. Basic business logic - whether business rules, invariants, boundaries, non-goals, and acceptance points are complete and mutually consistent
-  5. High-level assumptions and risks - only where they materially affect one of the four areas above
+Review the following high-level plan for correctness, coverage, and direction. On follow-up rounds, assess only the revised decisions, unresolved findings, and their effects on the rest of the plan, as described in the review focus. Allocate effort in this adapted pyramid order, concentrating on the first two priorities:
+  1. Business contracts (API semantics): intended outcome, actors, scope/non-goals, rules, invariants, realistic main/exception flows, conceptual state transitions, and externally visible compatibility obligations. No interface definitions.
+  2. Technology and architecture (implementation semantics): suitable material choices and tradeoffs; coherent conceptual responsibilities, boundaries, ownership, dependencies, and interactions; assumptions/risks only where they affect these choices or business rules.
+  3. Plan clarity (documentation): understandable, consistent in-scope decisions and rationale; clarify consequential ambiguity without demanding more sections or implementation documentation.
+  4. Acceptance points (tests): whether stated business outcomes and boundaries can be assessed; no test cases, test strategy, tooling, or execution.
+  5. Defer code style and implementation conventions; omit prose preferences unless ambiguity affects an in-scope decision.
+These priorities allocate effort within technology selection, high-level architecture, business direction/flow, and basic business logic only; they add no scope categories or required sections.
 
 Within this scope, focus on issues that can realistically bite this project under its actual usage patterns and constraints. Do NOT raise must-fix / should-fix items for contrived high-level scenarios, such as global-scale architecture for a small internal tool, multi-tenant design for a permanently single-tenant product, or a new platform dependency for a one-shot workflow. If unsure whether an in-scope scenario is realistic, classify it as nit and state the assumed trigger condition.
 
@@ -82,7 +97,7 @@ Within this scope, focus on issues that can realistically bite this project unde
 
 **Hard boundary:** do not discuss or request implementation details or code expression. Do not comment on files / repository modules, code organization, symbols, signatures, snippets, pseudocode, algorithm mechanics, schemas / fields / DDL, APIs / payloads, cache keys, queries, configuration, exact versions, flags, paths, commands, tests / tooling, or low-level operational mechanics. If such content remains in the plan, ignore it. Do not mention it even as a nit. If a finding can only be explained or fixed with those details, omit the finding entirely; it belongs in implementation or code review.
 
-You are reviewing; do NOT propose implementation steps, code edits, or file changes, and do not modify any files. List only in-scope findings, each with a one-sentence high-level rationale. Classify each as must-fix / should-fix / nit. Return "no in-scope findings" when appropriate.
+You are reviewing; do NOT propose implementation steps, code edits, or file changes, and do not modify any files. List only in-scope findings, each with its adapted pyramid layer and a one-sentence high-level rationale. Classify each as must-fix / should-fix / nit; order by demonstrated severity first, then pyramid priority within the same severity. Return "no in-scope findings" when appropriate.
 
 Prefer English output.
 
@@ -127,6 +142,7 @@ Transport through the `herdr` skill:
 - **Apply the Hard Scope Contract first**: discard every out-of-scope finding before deduplication or classification, regardless of reviewer severity. Do not downgrade it to nit, report it as an open decision, repeat its implementation detail, or write it into the plan. In the aggregation summary, state only how many findings were discarded as implementation detail.
 - **Deduplicate the remaining in-scope findings**: merge the same root cause identified by both reviewers into one item, and note when both found it.
 - **Reclassify the remaining findings** into **must-fix / should-fix / nit**: must-fix = at least one reviewer marks it must-fix **and** the main agent independently judges the issue would affect high-level plan validity; should-fix = at least one reviewer marks it should-fix (or must-fix reclassified down) **and** the main agent judges it worth incorporating. Reviewers can be wrong; be willing to disagree.
+- **Order confirmed findings** by severity first, then adapted pyramid priority within the same severity. Retain each finding's layer without promoting it solely because of that layer; discard implementation or style findings under the Hard Scope Contract.
 - **Apply these additional gates before updating the plan** (the main agent MUST apply them in order):
   1. **Realistic-likelihood filter**: downgrade to nit (or drop entirely) any in-scope item whose triggering condition is nearly impossible under this project's real usage. Ask: "Under what realistic scenario does this affect the selected technology, high-level architecture, business flow, or basic business rule?" If the answer is contrived, do not incorporate it.
   2. **Divergence guard**: if a new round repeats an item already dismissed without materially new high-level evidence, dismiss it by reference and do not re-litigate.

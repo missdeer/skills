@@ -21,6 +21,22 @@ Heavyweight quality gate: external reviewers inspect the diff; the main agent fi
 
 A finding being *technically correct* does not make it in scope. If acting on it would make the change do more than it set out to do, discard it. Surface a genuinely serious pre-existing problem to the user as a separate note; do not fix it inside this change and do not let it block the loop.
 
+## Review Focus And Priority
+
+Use the [code review pyramid](code_review_pyramid_zh_CN.svg) (CC BY-SA 4.0, @gunnarmorling) to allocate review effort, starting at the base where later changes cost more:
+
+| Priority | Layer | Review focus within the diff |
+|---|---|---|
+| 1 | API semantics | Keep the public surface minimal and sufficient for the requirements, consistent and unsurprising, with a clear boundary from implementation details. Check compatibility of APIs, configuration, metrics, logs, and file formats; avoid redundant ways to perform the same operation or unnecessarily specialized new APIs. |
+| 2 | Implementation semantics | Check requirements, logic, unnecessary complexity, concurrency, error handling, realistic performance, security, and relevant observability. Assess the value and license compatibility of newly added dependencies. |
+| 3 | Documentation | Check that changed behavior and contracts have accurate, understandable documentation in the relevant existing README, API reference, or user guide. Request only documentation needed for this change. |
+| 4 | Tests | Inspect whether tests meaningfully cover changed behavior, realistic boundaries and failures, using unit tests where sufficient and integration tests where necessary. Check relevant nonfunctional requirements, such as performance; use the main agent's actual results to assess execution status. |
+| 5 | Code style | Prefer automated formatting and linting owned by the main agent. Review remaining violations of stated project conventions, duplication, and readability only when they have a concrete cost; avoid taste-based findings. |
+
+Concentrate human/model review on API semantics, implementation semantics, and documentation. Automation supports tests and style; it does not establish that the changed behavior is correct. Reviewers still inspect test quality statically and never run checks themselves.
+
+These priorities govern review effort, not severity. Classify each finding by its demonstrated impact; a critical defect takes precedence regardless of layer. Apply the Hard Scope Contract throughout: the pyramid does not authorize API redesign, extra observability, new documentation sets, or other work beyond the change.
+
 ## Execution Mode: Dual Review / Single-Review Fallback / Sub-Reviewer Bypass
 
 Before starting, determine which of the three scenarios applies to the agent currently executing this skill:
@@ -80,18 +96,19 @@ Reviewers run git commands themselves to obtain the diff. This skill does not pu
 ```
 Review the scoped diff in this repo. On follow-up rounds, assess only the new fixes, unresolved findings, and affected behavior described in the focus instruction. First obtain the diff by running (read-only):
   <DIFF_CMD>
-Do not ask me to paste it; run the command and review its output. The repo's coding standards are in CLAUDE.md (Go modernize idioms, surgical changes, minimal abstractions). Check for:
-  1. Correctness bugs (off-by-one, nil deref, error swallowing, missing context propagation)
-  2. Edge cases the change doesn't handle (empty input, partial failure, concurrent access)
-  3. Security issues (SQL injection, command injection, secret leakage)
-  4. Backward compatibility breaks (DB schema, public APIs, file formats)
-  5. CLAUDE.md / Go-standards violations (legacy CLI use, non-modern Go idioms, unused params)
+Do not ask me to paste it; run the command and review its output. Follow applicable repository instructions and coding standards. Allocate review effort in pyramid order, concentrating on the first three layers:
+  1. API semantics: minimal sufficient surface, consistency, abstraction boundaries, compatibility of APIs/configuration/metrics/logs/file formats.
+  2. Implementation semantics: requirements, correctness, simplicity, concurrency, error handling, realistic performance, security, relevant observability, new dependency value/licenses.
+  3. Documentation: accurate, understandable descriptions of changed behavior and contracts in the relevant existing docs.
+  4. Tests: meaningful coverage of changed behavior, realistic boundaries/failures, appropriate unit/integration and relevant nonfunctional tests; inspect source and supplied results only.
+  5. Code style: defer mechanical checks to the main agent's automation; report concrete readability/duplication costs or stated convention violations, not taste.
+This order allocates effort, not severity: classify by demonstrated impact, with critical defects first regardless of layer. Do not broaden the diff to satisfy the pyramid.
 
 Focus on issues that can realistically occur under this project's actual usage patterns and threat model. Do NOT raise must-fix / should-fix items for contrived edge cases that require callers to violate documented invariants, exceed schema-enforced limits, or invoke code paths that never co-execute in practice. If you're unsure whether a scenario is realistic, classify as nit and state the assumed trigger condition so the main agent can judge.
 
 SCOPE IS THE DIFF. Only raise findings about code this diff adds or changes, or defects it introduces into the code it touches. Do NOT raise pre-existing problems in untouched code, refactors or new abstractions beyond what the change requires, requests to broaden the change (extra features, config knobs, defensive layers), exhaustive test matrices or tests for untouched paths, or style preferences no stated standard requires. A finding being technically correct does not make it in scope — if acting on it would make this change do more than it set out to do, omit it.
 
-You are reviewing; do NOT propose code edits — list findings only, each with file:line and a one-sentence rationale. Classify each as must-fix / should-fix / nit.
+You are reviewing; do NOT propose code edits — list findings only, each with file:line, pyramid layer, and a one-sentence trigger/consequence rationale. Classify each as must-fix / should-fix / nit; order by severity, then pyramid priority within the same severity.
 
 STATIC SOURCE REVIEW ONLY. You may inspect source, repository instructions, git metadata, and diffs with read-only commands. Do NOT build, compile, reconfigure, install, package, test, run binaries or scripts, format, lint, or run analyzers. Do not modify files or generated outputs. The main agent performs verification separately.
 
@@ -134,6 +151,7 @@ Transport through the `herdr` skill:
 - **Apply the Hard Scope Contract first**: discard every out-of-scope finding before deduplication or classification, regardless of reviewer severity. Do not keep it as a nit and do not fix it "since it's cheap". In the aggregated report, state only how many findings were discarded as out of diff scope, plus any serious pre-existing problem surfaced as a separate note.
 - **Deduplicate**: if both reviewers identify the same root cause at the same `file:line`, merge it into one item and note that both found it.
 - **Reclassify** into **must-fix / should-fix / nit**: an item is **must-fix** only if at least one reviewer marks it must-fix **and** the main agent independently judges that it would cause a real problem; an item is **should-fix** if at least one reviewer marks it should-fix (or must-fix reclassified down) **and** the main agent judges it worth fixing. Reviewers can be wrong; do not rubber-stamp them.
+- **Order confirmed findings** by severity first, then pyramid priority within the same severity. Retain each finding's layer; do not promote a style preference or API preference solely because of its layer, and do not let style nits crowd out semantic defects.
 - **Soft circuit breaker — filter unrealistic items before fixing** (the main agent MUST apply, in order):
   1. **Realistic-likelihood filter**: downgrade to nit (or drop entirely) any item whose triggering condition is nearly impossible in real production use — e.g. a `nil` deref that requires a caller to violate a documented invariant, an "unbounded input" concern on a field the schema already caps, a race that requires two goroutines that never actually run together. Ask: "Under what real workload does this fire?" If the answer is contrived, do not fix it.
   2. **Divergence guard**: reviewers are told about previously dismissed items via `<DISMISSED_LIST>` in Step 2, so this filter is a backstop. If a new round's must-fix / should-fix items are the same *category* as items already dismissed in earlier rounds (same reviewer re-raising a pattern under a new file:line, without adding new evidence), dismiss them by reference and do not re-litigate.
