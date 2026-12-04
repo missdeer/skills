@@ -7,7 +7,7 @@ description: Resolve GitHub issues end to end, using two subagents when availabl
 
 The primary agent manages the queue, assigns work, and coordinates merges. Each issue has one owner through implementation and delivery or a documented disposition without code changes.
 
-Skip independent review channels by default. Do not start cross-checks or multi-agent reviews, but address actual GitHub review comments and CI failures. Checks explicitly requested by the user for the current run take precedence.
+Skip independent review channels by default, except for the mandatory C++ pre-commit checks below. Do not start other cross-checks or multi-agent reviews, but address actual GitHub review comments and CI failures. Checks explicitly requested by the user for the current run take precedence.
 
 ## Scope and Authorization
 
@@ -28,13 +28,13 @@ Skip independent review channels by default. Do not start cross-checks or multi-
 5. Use a separate branch and worktree for each issue requiring code changes. Create every worktree under the current project's root `.worktree/` directory, for example `<project-root>/.worktree/issue-<number>`, with build directories and temporary files inside that worktree. Do not share build caches or write code concurrently in the primary workspace.
 6. The primary agent keeps a brief status record: issue, owner, worktree, branch, PR, disposition, blockers, and next step. Assign the next actionable issue immediately after a task finishes. Do not reclaim blocked issues during the same run unless new information or a state change resolves the blocker. Sequence work when shared files or dependencies would conflict.
 
-Each assignment must specify the issue URL, isolated workspace location, repository rules, acceptance criteria, authorization to commit, push, and merge, the instruction to skip independent reviews and cross-checks, and who will perform the merge. Require the subagent to complete the entire cycle below autonomously, without waiting for the primary agent at every step.
+Each assignment must specify the issue URL, isolated workspace location, repository rules, acceptance criteria, authorization to commit, push, and merge, the instruction to skip independent reviews and cross-checks except for the mandatory C++ pre-commit checks below, and who will perform the merge. Require the subagent to complete the entire cycle below autonomously, without waiting for the primary agent at every step.
 
 ## Subagent Delivery Cycle
 
 1. **Implement.** Read the issue and relevant code, search callers, and identify affected interfaces, resources, and tests. Reuse existing implementations, fix the root cause, and preserve data protection and error handling. Follow the project's performance priorities; do not add unrelated features or dependencies.
 2. **Verify.** Complete the build and smoke tests applicable to the change. Add the smallest effective regression test for nontrivial changes. Provide screenshots for visual changes as required by the repository. Keep screenshots captured for testing in an ignored temporary directory; do not stage or commit them to the Git repository. Record manual checks that were not performed.
-3. **Commit and push.** Commit immediately after applicable checks pass. Follow repository conventions and the commit skill when available. Stage your own changes by filename and retain hooks and signing. Push the dedicated branch; never force-push the default branch. Prefer ordinary pushes when updating the PR branch. If rewriting is necessary, use force-with-lease only on your own branch.
+3. **Commit and push.** Commit immediately after applicable checks, including the mandatory C++ pre-commit checks below, pass. Follow repository conventions and the commit skill when available. Stage your own changes by filename and retain hooks and signing. Push the dedicated branch; never force-push the default branch. Prefer ordinary pushes when updating the PR branch. If rewriting is necessary, use force-with-lease only on your own branch.
 4. **Create a PR.** Use one focused PR per issue. Describe the problem and final behavior, include `Closes #<issue-number>`, and report validation results and remaining manual checks. Update an existing PR instead of creating a duplicate. Use structured arguments or `gh --body-file` for multiline bodies, preserving actual newlines.
 5. **Monitor the current commit.** Track the PR's latest head, CI, review threads, and merge status. Success on an older head is not evidence that a new commit passes. Poll about every 60 seconds and back off on rate limits or temporary network failures; avoid busy-waiting.
 6. **Address reviews.** Read actual review comments, fix confirmed issues within scope, add relevant regression tests, rerun affected checks, and push to the same PR. Reply with how each comment was addressed, and resolve threads only after fixing the issue. Explain with evidence when a comment does not apply; do not ignore valid concerns to get a merge.
@@ -42,6 +42,16 @@ Each assignment must specify the issue URL, isolated workspace location, reposit
 8. **Resolve conflicts.** Sync with the default branch and resolve conflicts in your own worktree, preserving valid behavior from both sides. Rerun affected builds and smoke tests before pushing.
 9. **Merge.** Merge immediately using a method allowed by the repository once all expected CI for the current head succeeds, required checks are satisfied, valid review concerns are addressed, and no conflicts remain. Jobs not expected to run because their trigger conditions do not apply may remain skipped. Assign exactly one person or agent to perform the merge to avoid duplicate actions by the primary agent and subagent.
 10. **Finish.** Confirm that the PR is actually merged and the issue is closed. Delete the corresponding remote branch, local worktree, and local branch as described below, and report the merge commit, validation, and cleanup results. If automatic closure did not occur, verify that the task is complete before closing the issue. Refresh the queue before claiming another task.
+
+## Mandatory C++ Pre-commit Checks
+
+For every commit that changes C++ code, including headers, complete these checks in the issue's worktree before committing:
+
+1. Run `clang-format` and `clang-tidy` on the affected C++ code using the repository's configuration and build settings. If the project uses Qt, also run `clazy`.
+2. After those tools finish, run the [cpp-core-guidelines-review](../cpp-core-guidelines-review/SKILL.md) skill on the C++ changes, including its required review passes.
+3. Fix all issues reported by the tools and the review skill. Rerun affected checks and the review after fixes until no issues remain, and rerun affected builds and tests. This gate also applies to follow-up commits for review comments, CI failures, and conflict resolution.
+
+Do not commit with unresolved issues or incomplete required checks. If a required tool, skill, or build configuration is unavailable, report the blocker and preserve the worktree without committing. Record the check results in the PR and final report.
 
 ## Cleanup After Merging (Required for Every PR)
 
