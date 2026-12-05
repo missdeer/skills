@@ -2,6 +2,7 @@ import sys
 import zlib
 
 ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_"
+SERVICE = "https://plantuml.yii.li/plantuml"
 
 
 def encode(text):

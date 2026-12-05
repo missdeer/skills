@@ -17,7 +17,7 @@
 #   docs <path>             GET /package/{path}?doc=md   (shortcut)
 #
 # Extra args after <path> are appended as query parameters in either form:
-#   key=value   (literal, no URL-encoding done — keep values URL-safe)
+#   key=value   (the value is URL-encoded by curl)
 #   --readme    (sugar for readme=true)
 #   --licenses  (sugar for licenses=true)
 #   --imports   (sugar for imports=true)
@@ -27,6 +27,10 @@
 #   --limit=N   (sugar for limit=N)
 #   --filter=R  (sugar for filter=R, regex)
 #   --token=T   (sugar for token=T, pagination)
+#   --goos=X    (build operating system)
+#   --goarch=X  (build architecture)
+#   --doc=X     (text, html or md)
+#   --symbol=X  (symbol search)
 #
 # Output: pretty-printed JSON via jq (falls back to raw if jq missing).
 # Exit: non-zero on HTTP error; prints body to stderr.
@@ -36,6 +40,11 @@ set -euo pipefail
 BASE="https://pkg.go.dev/v1beta"
 
 die() { printf 'pkggo: %s\n' "$*" >&2; exit 2; }
+
+if [[ ${1:-} == --help ]]; then
+  sed -n '/^# Usage:/,/^# Exit:/s/^# \{0,1\}//p' "${BASH_SOURCE[0]}"
+  exit 0
+fi
 
 [[ $# -lt 1 ]] && die "usage: pkggo.sh <command> <path|query> [args...]"
 
@@ -76,31 +85,30 @@ case "$cmd" in
   search)
     # Treat $target as the q value; let user override with explicit q=...
     has_q=0
-    for kv in "${qs_parts[@]:-}"; do [[ "$kv" == q=* ]] && has_q=1; done
-    [[ $has_q -eq 0 ]] && qs_parts=("q=$target" "${qs_parts[@]:-}")
+    for kv in "${qs_parts[@]}"; do [[ "$kv" == q=* ]] && has_q=1; done
+    [[ $has_q -eq 0 ]] && qs_parts=("q=$target" "${qs_parts[@]}")
     path="/search"
     ;;
   docs)
     # Shortcut: package docs as markdown
     has_doc=0
-    for kv in "${qs_parts[@]:-}"; do [[ "$kv" == doc=* ]] && has_doc=1; done
+    for kv in "${qs_parts[@]}"; do [[ "$kv" == doc=* ]] && has_doc=1; done
     [[ $has_doc -eq 0 ]] && qs_parts+=("doc=md")
     path="/package/$target"
     ;;
   *) die "unknown command: $cmd" ;;
 esac
 
-# Build URL. Use printf to join with & without leaving a trailing separator.
 url="$BASE$path"
-if [[ ${#qs_parts[@]} -gt 0 ]]; then
-  qs=$(IFS='&'; printf '%s' "${qs_parts[*]}")
-  url="$url?$qs"
-fi
+curl_args=(--get)
+for kv in "${qs_parts[@]}"; do
+  curl_args+=(--data-urlencode "$kv")
+done
 
 # Fetch and surface HTTP errors loudly (Rule 12 — fail loud).
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
-http_code=$(curl -sS -o "$tmp" -w '%{http_code}' "$url")
+http_code=$(curl -sS -o "$tmp" -w '%{http_code}' "${curl_args[@]}" "$url")
 
 if [[ "$http_code" != 2* ]]; then
   printf 'pkggo: HTTP %s for %s\n' "$http_code" "$url" >&2

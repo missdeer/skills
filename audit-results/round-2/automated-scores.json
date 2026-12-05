@@ -1,0 +1,263 @@
+{
+  "candidate-01": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-02": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-03": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-04": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-05": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-06": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-07": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-08": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-09": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  }
+}

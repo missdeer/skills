@@ -1,0 +1,21 @@
+name: Offline checks
+on: [push, pull_request]
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tools/check.py
+      - run: node --test firefox-browse/scripts/firefox.test.mjs
+      - run: node --test cctv-h5e-download/scripts/worker_driver.test.mjs
+      - run: python -m unittest discover -s tests -v
+      - run: python -m unittest discover -s plantuml -v

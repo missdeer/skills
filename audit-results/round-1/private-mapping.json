@@ -1,0 +1,47 @@
+{
+  "candidate-01": {
+    "condition": "A",
+    "replicate": 2,
+    "commit": "4b905a1729418be35f76e5827eeb0c22507632ee"
+  },
+  "candidate-02": {
+    "condition": "C",
+    "replicate": 1,
+    "commit": "3fe0bb53a25d47524590fb405f51678b5eeb99b3"
+  },
+  "candidate-03": {
+    "condition": "A",
+    "replicate": 1,
+    "commit": "4e32f2d27d53b9b57deb6534529f909b7dd437df"
+  },
+  "candidate-04": {
+    "condition": "B",
+    "replicate": 0,
+    "commit": "0cc50d69a6b2c7a33e61796c67c68e3d34d3bf9b"
+  },
+  "candidate-05": {
+    "condition": "B",
+    "replicate": 2,
+    "commit": "afc17854586432112481426bfafe539c2aa307a8"
+  },
+  "candidate-06": {
+    "condition": "C",
+    "replicate": 2,
+    "commit": "bc15ce71d335dc9e12e6e03162ce8dd3a5bbe93d"
+  },
+  "candidate-07": {
+    "condition": "B",
+    "replicate": 1,
+    "commit": "fe8ca6f7d0ddb1f102ef8666c46a4748c54ee186"
+  },
+  "candidate-08": {
+    "condition": "C",
+    "replicate": 0,
+    "commit": "df512806ebff318a49f0c1a9274d98d3b12139a7"
+  },
+  "candidate-09": {
+    "condition": "A",
+    "replicate": 0,
+    "commit": "4185da579369ffe262f3edb4f355fb78b01b80cc"
+  }
+}

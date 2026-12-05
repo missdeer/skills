@@ -1,0 +1,207 @@
+[
+  {
+    "path": "LICENSE",
+    "bytes": 1065,
+    "sha256": "80b4667511a2eea33e56892041437cc51cd00260fe6d2ab5f1d5b8c388f3af96"
+  },
+  {
+    "path": "README.md",
+    "bytes": 3099,
+    "sha256": "00ab8870dfd9e052a3f92c0a2b34104d90fffa61e8903000dd07cff0188c1e78"
+  },
+  {
+    "path": "agy/SKILL.md",
+    "bytes": 5339,
+    "sha256": "a2ab0996dfe6782d4105d674261309400482d49a5332bc048480212898d70248"
+  },
+  {
+    "path": "audit/SKILL.md",
+    "bytes": 4005,
+    "sha256": "e77ae12c5e0471644c0f3302e3e95f023618fa48ebc2ab26cfaa53454a0a02be"
+  },
+  {
+    "path": "cctv-h5e-download/SKILL.md",
+    "bytes": 4283,
+    "sha256": "0d5251f18a3458f896450e19617c561a11613e680cace6f5879e032f25fac4bb"
+  },
+  {
+    "path": "cctv-h5e-download/agents/openai.yaml",
+    "bytes": 205,
+    "sha256": "339498525a709a3e75f09471f309aa0b5f888c9a9afe4a945c2840c373720a4f"
+  },
+  {
+    "path": "cctv-h5e-download/references/cctv-h5e-method.md",
+    "bytes": 3487,
+    "sha256": "84211ef2b0ba4ca8d0a0488084d8c6db15874e1d03f3db0a45f7806329f66260"
+  },
+  {
+    "path": "cctv-h5e-download/scripts/capture_h5e_playlist_from_browser.mjs",
+    "bytes": 2664,
+    "sha256": "b92c19eed81612ddc3e815bdc7cd211113a9600c8b1a7cc13091d5f2ea42629f"
+  },
+  {
+    "path": "cctv-h5e-download/scripts/clean_worker_fragments.mjs",
+    "bytes": 1325,
+    "sha256": "56d6e052977aa002113a644ecbc0cb9021d4a0242f5bf67a93f585328e2b1510"
+  },
+  {
+    "path": "cctv-h5e-download/scripts/download_h5e_segments.mjs",
+    "bytes": 2799,
+    "sha256": "a6a930d638f1cc5e2ed3b123ebd428baef48897447238ba665ff2e3996675234"
+  },
+  {
+    "path": "cctv-h5e-download/scripts/make_vhs_driver_patch.mjs",
+    "bytes": 1058,
+    "sha256": "b5ed53ab9936a4e70b595f2a4554e8d872223cc92ac7b9371d0a2975f35a673a"
+  },
+  {
+    "path": "cctv-h5e-download/scripts/process_local_ts_with_worker.mjs",
+    "bytes": 8584,
+    "sha256": "3898abe1e65075b47a8dc1c127acc8689cbc0cf10e80cfed247e7ddd5dd677cc"
+  },
+  {
+    "path": "cdb-debugging/SKILL.md",
+    "bytes": 5880,
+    "sha256": "15c599c8a8f0d3950b869e1f6c4c0186ba363318e8f08f691ffc35c05d967ccf"
+  },
+  {
+    "path": "cmake-build/SKILL.md",
+    "bytes": 1150,
+    "sha256": "c29c5bd8d19f4687e3c381a460e74fa14756399ccbc686a695f8f49a7533d081"
+  },
+  {
+    "path": "codex/SKILL.md",
+    "bytes": 6648,
+    "sha256": "ca921c75220c40222805e5fe3c42df6e66e9ca68e83e3bb357672e03532b1389"
+  },
+  {
+    "path": "commit/SKILL.md",
+    "bytes": 3739,
+    "sha256": "b00f07eb5eaa93dd0ebc637986f3c568a4c667d25509731021b11f18dcfa6a82"
+  },
+  {
+    "path": "cpp-core-guidelines-review/SKILL.md",
+    "bytes": 6143,
+    "sha256": "980443255680788850a06ea8bcb7b667299362e50fb5c85ae422eda2ee7ecec5"
+  },
+  {
+    "path": "cpp-core-guidelines-review/references/CppCoreGuidelines.LICENSE",
+    "bytes": 2451,
+    "sha256": "c76bbea54613e97b6ac12cc4227ac9009bd1318d9aa9d60709acd7a26c9b0113"
+  },
+  {
+    "path": "cpp-core-guidelines-review/references/CppCoreGuidelines.md",
+    "bytes": 841421,
+    "sha256": "c5740ff14a1e737e27d2e63dd0fc03cc1d38558468a9676209fd99b0d0ddcd17"
+  },
+  {
+    "path": "cpp-core-guidelines-review/references/checklist.md",
+    "bytes": 12507,
+    "sha256": "09813f2571cf3df512ebfaa03880b2fc48a054be7a3959434a374dad0953f922"
+  },
+  {
+    "path": "cpp-core-guidelines-review/references/how-to-update.md",
+    "bytes": 643,
+    "sha256": "55000b18d9bfebef4ccc0049a55167ceaf52808876c20c2c909ed635bb4c6b67"
+  },
+  {
+    "path": "devicehub-operator/SKILL.md",
+    "bytes": 6133,
+    "sha256": "0930d574e7b8631e6ad073c5c4b1fd4e719cf0403bfdf97205b330cd027ec135"
+  },
+  {
+    "path": "devicehub-operator/references/permissions.md",
+    "bytes": 3296,
+    "sha256": "47284321d79679580c2241805eb8e592993723a09bb1e5b18b908ff6a48f1a38"
+  },
+  {
+    "path": "devicehub-operator/scripts/devicehub.applescript",
+    "bytes": 5926,
+    "sha256": "388fbcfaeb3dd62592247c62e975796e7a71c974cd12167fa22c364b2d4ccba3"
+  },
+  {
+    "path": "firefox-browse/SKILL.md",
+    "bytes": 9739,
+    "sha256": "b809a456f836dfb2c50dd3357e59d76311120cbf4de690cf1a0bbd7fe147a81c"
+  },
+  {
+    "path": "firefox-browse/agents/openai.yaml",
+    "bytes": 216,
+    "sha256": "1403b05f13252b880da27d1768da5d31e98d8b583542663877f3cdb579839551"
+  },
+  {
+    "path": "firefox-browse/scripts/firefox.mjs",
+    "bytes": 6326,
+    "sha256": "bd25a07af1c4055a541cf06208236f4dcc059f78f62ce334f0eed8c6b472aebe"
+  },
+  {
+    "path": "firefox-browse/scripts/firefox.test.mjs",
+    "bytes": 5933,
+    "sha256": "29505a552230ca0fe742f5eb8ff1909e123b83d5ada820f834ade9aca04f39e3"
+  },
+  {
+    "path": "jira-issue-resolver/SKILL.md",
+    "bytes": 34373,
+    "sha256": "5684bb14794c8fec02ad2695449504e4cd6e6815ae8823fabf3aa1cb43033d52"
+  },
+  {
+    "path": "jira/SKILL.md",
+    "bytes": 14073,
+    "sha256": "44ada388b9c5000efde52a0379a96b4634a7c7ff8ac62dca41ad20779cd3a939"
+  },
+  {
+    "path": "link.ps1",
+    "bytes": 1060,
+    "sha256": "04b8637a65f6b2f8a57649c4395ae045768d54c08f2001ded7496b14b68b6b33"
+  },
+  {
+    "path": "link.sh",
+    "bytes": 1066,
+    "sha256": "7d74dc3ff557e55565821a299a592fb42005a0c4887a7a2cebdbd77a4d8adcab"
+  },
+  {
+    "path": "multi-agent-discuss/SKILL.md",
+    "bytes": 5500,
+    "sha256": "37b23311f0b2e614f9da1626286f05483ab4b38e75acf055d58c543465470227"
+  },
+  {
+    "path": "multi-agent-review-code/SKILL.md",
+    "bytes": 24935,
+    "sha256": "e6589af234828b7a1db4b7c40828e3b29eaf3fb1a7b9c0ec09ebc4eee558d227"
+  },
+  {
+    "path": "multi-agent-review-code/code_review_pyramid_zh_CN.svg",
+    "bytes": 100491,
+    "sha256": "b666c7b3e3c4afff8b690f96b70323dd8ad4f7570f809de1096468e901f446b6"
+  },
+  {
+    "path": "multi-agent-review-plan/SKILL.md",
+    "bytes": 25422,
+    "sha256": "dff01217adde0af44df3eca320d08bef9894b103d8bcd76d13de789d7b785198"
+  },
+  {
+    "path": "pkg-go-dev/SKILL.md",
+    "bytes": 5428,
+    "sha256": "cfa00377680275d9dec85dcbcdc91efd8117cf9d00997a6fd7fdbb2d1337ff86"
+  },
+  {
+    "path": "pkg-go-dev/scripts/pkggo.sh",
+    "bytes": 3985,
+    "sha256": "e778a2188f53cecf4febfb2017cb2fde353a47913226067e433414a584113512"
+  },
+  {
+    "path": "plantuml/SKILL.md",
+    "bytes": 4483,
+    "sha256": "583c094598a39ac72f5fe3cca6a0ddc2901e6305441a93b298686ce2c7c64ee0"
+  },
+  {
+    "path": "plantuml/encode.py",
+    "bytes": 850,
+    "sha256": "da608e56c7447bfc74aec68ed52fd6b721fdf2774b255abea5ee0578b0d3f477"
+  },
+  {
+    "path": "resolve-github-issue/SKILL.md",
+    "bytes": 13438,
+    "sha256": "44fc77ca6b244feb6878284ab7a1466b06da51ef5e0147eb8b6ef92341c3402c"
+  }
+]

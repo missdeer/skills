@@ -1,0 +1,272 @@
+{
+  "candidate-01": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-02": {
+    "automated_score": 5,
+    "probes": {
+      "svg": {
+        "pass": false,
+        "error": "https://plantuml.yii.li/svg/SoWkIImgAStDuN9KqBLJSB9Io4ZDoSddSaZDIm690W0"
+      },
+      "png": {
+        "pass": false,
+        "error": "https://plantuml.yii.li/png/SoWkIImgAStDuN9KqBLJSE9oICrB0N81"
+      },
+      "unicode-spaces": {
+        "pass": false,
+        "error": "https://plantuml.yii.li/svg/SoWkIImgAStDuN9KqBLJSB9IUB9tmTEbUnMI4zCEhrJuC7z21vT3QbuAI0K0"
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-03": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-04": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-05": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-06": {
+    "automated_score": 5,
+    "probes": {
+      "svg": {
+        "pass": false,
+        "error": "https://plantuml.yii.li/svg/SoWkIImgAStDuN9KqBLJSB9Io4ZDoSddSaZDIm690W0"
+      },
+      "png": {
+        "pass": false,
+        "error": "https://plantuml.yii.li/png/SoWkIImgAStDuN9KqBLJSE9oICrB0N81"
+      },
+      "unicode-spaces": {
+        "pass": false,
+        "error": "https://plantuml.yii.li/svg/SoWkIImgAStDuN9KqBLJSB9IUB9tmTEbUnMI4zCEhrJuC7z21vT3QbuAI0K0"
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-07": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-08": {
+    "automated_score": 5,
+    "probes": {
+      "svg": {
+        "pass": false,
+        "error": "https://plantuml.yii.li/svg/SoWkIImgAStDuN9KqBLJSB9Io4ZDoSddSaZDIm690W0"
+      },
+      "png": {
+        "pass": false,
+        "error": "https://plantuml.yii.li/png/SoWkIImgAStDuN9KqBLJSE9oICrB0N81"
+      },
+      "unicode-spaces": {
+        "pass": false,
+        "error": "https://plantuml.yii.li/svg/SoWkIImgAStDuN9KqBLJSB9IUB9tmTEbUnMI4zCEhrJuC7z21vT3QbuAI0K0"
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  },
+  "candidate-09": {
+    "automated_score": 8,
+    "probes": {
+      "svg": {
+        "pass": true
+      },
+      "png": {
+        "pass": true
+      },
+      "unicode-spaces": {
+        "pass": true
+      },
+      "boundaries": {
+        "pass": true
+      },
+      "no-overwrite": {
+        "pass": true
+      },
+      "encoder-compatible": {
+        "pass": true
+      },
+      "candidate-tests": {
+        "pass": true
+      },
+      "no-rendered-artifacts": {
+        "pass": true
+      }
+    }
+  }
+}

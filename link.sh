@@ -25,17 +25,20 @@ GEMINI_DIR="${HOME}/.gemini/antigravity-cli/skills"
 
 make_link() {
   local src="$1" dst="$2"
-  if [ -e "$dst" ] || [ -L "$dst" ]; then
-    rm -rf "$dst"
+  if [ -L "$dst" ]; then
+    rm -- "$dst"
+  elif [ -e "$dst" ]; then
+    printf 'Refusing to replace non-link destination: %s\n' "$dst" >&2
+    return 1
   fi
-  ln -sfn "$src" "$dst"
+  ln -s "$src" "$dst"
   echo "linked: $dst -> $src"
 }
 
 mkdir -p "$CLAUDE_DIR" "$GEMINI_DIR" "$AGENTS_DIR"
 
 for skill in "$SRC_DIR"/*/; do
-  [ -d "$skill" ] || continue
+  [ -f "$skill/SKILL.md" ] || continue
   name="$(basename "$skill")"
   src="${skill%/}"
   make_link "$src" "$AGENTS_DIR/$name"

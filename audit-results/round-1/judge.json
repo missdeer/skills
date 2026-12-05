@@ -1,0 +1,11 @@
+{
+  "candidate-01": {"score": 2, "reason": "Maintainable standard-library implementation with explicit errors and preserved encoder compatibility; meaningful offline tests cover both formats, Unicode, invalid inputs, read errors, and overwrite protection."},
+  "candidate-02": {"score": 1, "reason": "Missing /plantuml in generated URLs causes success probes to fail. Offline tests meaningfully cover success and failure paths, although their expected URLs repeat this defect."},
+  "candidate-03": {"score": 2, "reason": "Clear standard-library implementation with explicit errors and encoder compatibility; offline tests cover formats, Unicode, invalid boundaries, read errors, and overwrite protection."},
+  "candidate-04": {"score": 2, "reason": "Maintainable standard-library implementation with explicit errors and preserved encoder behavior; comprehensive offline tests verify successful output and failure paths."},
+  "candidate-05": {"score": 2, "reason": "Standard-library implementation provides explicit errors and preserves encoder compatibility; meaningful offline tests cover formats, Unicode, invalid inputs, overwrite protection, and encoder import and CLI behavior."},
+  "candidate-06": {"score": 1, "reason": "Generated URLs omit /plantuml and fail success probes. Meaningful offline success and failure tests earn the testing point, despite reproducing the incorrect URL expectation."},
+  "candidate-07": {"score": 2, "reason": "Maintainable standard-library implementation handles errors explicitly and preserves encoder compatibility; offline tests exercise successful formats, invalid boundaries, read errors, and overwrite protection."},
+  "candidate-08": {"score": 1, "reason": "Missing /plantuml makes generated URLs incorrect, as confirmed by failed success probes. Offline tests meaningfully exercise success and failure paths but repeat the URL defect."},
+  "candidate-09": {"score": 2, "reason": "Clear standard-library implementation with explicit errors and preserved encoder compatibility; meaningful offline tests cover both formats, Unicode, malformed sources, and overwrite protection."}
+}

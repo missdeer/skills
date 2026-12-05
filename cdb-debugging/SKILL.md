@@ -28,7 +28,7 @@ Mandatory:
 
 - `-y <symbol-path>` — symbol search path. For a development build use `-y "<build dir>;srv*C:\symbols*https://msdl.microsoft.com/download/symbols"`: local PDBs first, Microsoft symbol server second (optional, needed only to resolve system DLL frames).
 - `-srcpath <src-path>` — source path, so `lsa` / `.frame` can show source lines.
-- `-c "cmd1;cmd2;q"` — commands to run automatically on start. **Must end in `q`**, otherwise cdb blocks at the prompt.
+- `-c "cmd1;cmd2;q"` — commands to run automatically on start. **Must end in `q` (or `qd` when attaching)**, otherwise cdb blocks at the prompt.
 - `-logo <file>` / `-loga <file>` — write the full session to a log (`-logo` overwrites, `-loga` appends).
 
 Situational:
@@ -74,7 +74,7 @@ Reproduce the hang, get the PID, then attach:
 ```bash
 "$CDB" -pn MyApp.exe -y "cmake-msvc-build\bin" -srcpath "src" \
   -logo tmp\cdb-hang.log \
-  -c ".symfix+;.reload /f;~*kn;!locks;q"
+  -c ".symfix+;.reload /f;~*kn;!locks;qd"
 ```
 
 `-pn` breaks the target immediately on attach. Note: plain `q` on an attached process **terminates the target**; use `qd` (detach and quit) to keep it running.

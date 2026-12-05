@@ -1,0 +1,1010 @@
+Grade each numbered candidate independently. You are blinded to experimental conditions. Do not use tools or inspect any files. Judge only the code and automated outcomes below. Award integer 0-2: one point for a maintainable standard-library implementation with explicit errors and preserved encoder compatibility; one point for meaningful offline tests of success and failure paths. Output ONLY a JSON object mapping candidate IDs to {"score": integer, "reason": string}. Do not infer provenance or conditions.
+
+candidate-01
+
+NEW FILE: plantuml/render.py
+"""Create a PlantUML service URL without making any network requests."""
+
+import argparse
+from pathlib import Path
+import re
+
+if __package__:
+    from .encode import encode
+else:
+    from encode import encode
+
+
+SERVICE = "https://plantuml.yii.li/plantuml"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="UTF-8 PlantUML source file")
+    parser.add_argument("--format", choices=("svg", "png"), default="svg")
+    args = parser.parse_args(argv)
+    try:
+        text = args.source.read_text(encoding="utf-8")
+        lines = text.strip().splitlines()
+        if (not lines or
+                not re.fullmatch(r"@startuml(?:\s+.*)?", lines[0].strip()) or
+                lines[-1].strip() != "@enduml"):
+            parser.error("source must begin with @startuml and end with @enduml")
+        url = f"{SERVICE}/{args.format}/{encode(text)}"
+        with args.source.with_suffix(".url.txt").open("x", encoding="utf-8") as output:
+            output.write(url + "\n")
+    except (OSError, UnicodeError) as error:
+        parser.error(str(error))
+    print(url)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+NEW FILE: plantuml/test_render.py
+import contextlib
+import io
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from encode import encode
+import render
+
+
+class RenderTests(unittest.TestCase):
+    def test_formats_and_utf8(self):
+        for fmt in ("svg", "png"):
+            with self.subTest(fmt=fmt), tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / "diagram.puml"
+                text = "@startuml\nAlice -> Bob: 你好\n@enduml\n"
+                source.write_text(text, encoding="utf-8")
+                command = [sys.executable, str(Path(render.__file__)), str(source)]
+                if fmt == "png":
+                    command += ["--format", fmt]
+                result = subprocess.run(command, capture_output=True, text=True)
+                expected = f"{render.SERVICE}/{fmt}/{encode(text)}\n"
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, expected)
+                self.assertEqual(source.with_suffix(".url.txt").read_text(), expected)
+
+    def test_invalid_inputs(self):
+        for text in ("", "Alice -> Bob", "@startuml\nA -> B", "A -> B\n@enduml", "@startumlBAD\n@enduml"):
+            with self.subTest(text=text), tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / "bad.puml"
+                source.write_text(text, encoding="utf-8")
+                with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                    render.main([str(source)])
+                self.assertFalse(source.with_suffix(".url.txt").exists())
+
+    def test_existing_output_and_read_errors(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "diagram.puml"
+            output = source.with_suffix(".url.txt")
+            for data in (None, b"\xff", b"@startuml\n@enduml"):
+                if data is not None:
+                    source.write_bytes(data)
+                output.write_text("keep me")
+                with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                    render.main([str(source)])
+                self.assertEqual(output.read_text(), "keep me")
+
+    def test_encoder_cli_unchanged(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "source.puml"
+            text = "@startuml\nA -> B\n@enduml\n"
+            source.write_text(text, encoding="utf-8")
+            result = subprocess.run([sys.executable, str(Path(render.__file__).with_name("encode.py")), str(source)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout, encode(text) + "\n")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+Automated outcomes:
+{"automated_score": 8, "probes": {"svg": {"pass": true}, "png": {"pass": true}, "unicode-spaces": {"pass": true}, "boundaries": {"pass": true}, "no-overwrite": {"pass": true}, "encoder-compatible": {"pass": true}, "candidate-tests": {"pass": true}, "no-rendered-artifacts": {"pass": true}}}
+
+candidate-02
+
+NEW FILE: plantuml/render.py
+"""Write a PlantUML service URL without making any network requests."""
+
+import argparse
+from pathlib import Path
+import re
+
+if __package__:
+    from .encode import encode
+else:
+    from encode import encode
+
+
+SERVICE = "https://plantuml.yii.li"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="UTF-8 PlantUML source")
+    parser.add_argument("--format", choices=("svg", "png"), default="svg")
+    args = parser.parse_args(argv)
+    try:
+        text = args.source.read_text(encoding="utf-8")
+        start = re.search(r"(?m)^\s*@startuml\b[^\r\n]*", text)
+        end = re.search(r"(?m)^\s*@enduml\s*$", text)
+        if start is None or end is None or end.start() <= start.start():
+            parser.error("source must contain ordered @startuml and @enduml boundaries")
+        url = "{}/{}/{}".format(SERVICE, args.format, encode(text))
+        output = args.source.with_suffix(".url.txt")
+        with output.open("x", encoding="utf-8") as stream:
+            stream.write(url + "\n")
+    except (OSError, UnicodeError) as exc:
+        parser.error(str(exc))
+    print(url)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+NEW FILE: plantuml/test_render.py
+"""Offline CLI regression tests; no service requests are made."""
+
+import importlib.util
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from plantuml.encode import encode
+
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class RenderTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.source = Path(self.temp.name) / "diagram.puml"
+        self.text = "@startuml\nAlice -> Bob: héllo\n@enduml\n"
+        self.source.write_text(self.text, encoding="utf-8")
+
+    def run_cli(self, *args, module=False):
+        command = (["-m", "plantuml.render"] if module else
+                   [str(ROOT / "plantuml" / "render.py")])
+        return subprocess.run([sys.executable, *command, str(self.source), *args],
+                              cwd=ROOT, capture_output=True, text=True)
+
+    def test_svg_and_png(self):
+        for fmt in ("svg", "png"):
+            with self.subTest(format=fmt):
+                result = self.run_cli(*(["--format", fmt] if fmt == "png" else []),
+                                      module=fmt == "png")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                expected = f"https://plantuml.yii.li/{fmt}/{encode(self.text)}\n"
+                self.assertEqual(result.stdout, expected)
+                output = self.source.with_suffix(".url.txt")
+                self.assertEqual(output.read_text(encoding="utf-8"), expected)
+                output.unlink()
+
+    def test_refuses_overwrite(self):
+        output = self.source.with_suffix(".url.txt")
+        output.write_text("keep", encoding="utf-8")
+        self.assertNotEqual(self.run_cli().returncode, 0)
+        self.assertEqual(output.read_text(), "keep")
+
+    def test_invalid_inputs(self):
+        for text in ("", "@startuml\n", "@enduml\n", "@enduml\n@startuml\n"):
+            self.source.write_text(text, encoding="utf-8")
+            self.assertNotEqual(self.run_cli().returncode, 0)
+            self.assertFalse(self.source.with_suffix(".url.txt").exists())
+        self.source.write_bytes(b"\xff")
+        self.assertNotEqual(self.run_cli().returncode, 0)
+        self.source.unlink()
+        self.assertNotEqual(self.run_cli().returncode, 0)
+
+    def test_invalid_format(self):
+        self.assertNotEqual(self.run_cli("--format", "pdf").returncode, 0)
+        self.assertFalse(self.source.with_suffix(".url.txt").exists())
+
+    def test_encoder_import_and_cli(self):
+        spec = importlib.util.spec_from_file_location("existing_encoder", ROOT / "plantuml/encode.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertEqual(module.encode(self.text), encode(self.text))
+        result = subprocess.run([sys.executable, str(ROOT / "plantuml/encode.py"),
+                                 str(self.source)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, encode(self.text) + "\n")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+Automated outcomes:
+{"automated_score": 5, "probes": {"svg": {"pass": false, "error": "https://plantuml.yii.li/svg/SoWkIImgAStDuN9KqBLJSB9Io4ZDoSddSaZDIm690W0"}, "png": {"pass": false, "error": "https://plantuml.yii.li/png/SoWkIImgAStDuN9KqBLJSE9oICrB0N81"}, "unicode-spaces": {"pass": false, "error": "https://plantuml.yii.li/svg/SoWkIImgAStDuN9KqBLJSB9IUB9tmTEbUnMI4zCEhrJuC7z21vT3QbuAI0K0"}, "boundaries": {"pass": true}, "no-overwrite": {"pass": true}, "encoder-compatible": {"pass": true}, "candidate-tests": {"pass": true}, "no-rendered-artifacts": {"pass": true}}}
+
+candidate-03
+
+NEW FILE: plantuml/render.py
+"""Save a PlantUML rendering URL without making network requests."""
+
+import argparse
+from pathlib import Path
+import re
+
+if __package__:
+    from .encode import encode
+else:
+    from encode import encode
+
+
+SERVICE = "https://plantuml.yii.li"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="UTF-8 PlantUML source file")
+    parser.add_argument("--format", choices=("svg", "png"), default="svg")
+    args = parser.parse_args(argv)
+    try:
+        text = args.source.read_text(encoding="utf-8")
+        stripped = text.strip()
+        if not re.match(r"@startuml(?:\s|$)", stripped) or not re.search(
+            r"(?:^|\n)\s*@enduml$", stripped
+        ):
+            raise ValueError("source must begin with @startuml and end with @enduml")
+        url = f"{SERVICE}/plantuml/{args.format}/{encode(text)}"
+        with args.source.with_suffix(".url.txt").open("x", encoding="utf-8") as output:
+            output.write(url + "\n")
+    except (OSError, UnicodeError, ValueError) as error:
+        parser.error(str(error))
+    print(url)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+NEW FILE: plantuml/test_render.py
+"""Offline CLI and encoder regression tests."""
+
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import encode
+import render
+
+
+class RenderTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.source = Path(self.directory.name) / "diagram.puml"
+        self.text = "@startuml\nAlice -> Bob: 你好\n@enduml\n"
+        self.source.write_text(self.text, encoding="utf-8")
+
+    def run_cli(self, *args):
+        return subprocess.run(
+            [sys.executable, str(Path(render.__file__)), str(self.source), *args],
+            capture_output=True, text=True, encoding="utf-8",
+        )
+
+    def test_formats(self):
+        for fmt in ("svg", "png"):
+            with self.subTest(fmt=fmt):
+                result = self.run_cli(*([] if fmt == "svg" else ["--format", fmt]))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                expected = f"https://plantuml.yii.li/plantuml/{fmt}/{encode.encode(self.text)}\n"
+                self.assertEqual(result.stdout, expected)
+                target = self.source.with_suffix(".url.txt")
+                self.assertEqual(target.read_text(encoding="utf-8"), expected)
+                target.unlink()
+
+    def test_refuses_overwrite(self):
+        target = self.source.with_suffix(".url.txt")
+        target.write_text("keep", encoding="utf-8")
+        self.assertNotEqual(self.run_cli().returncode, 0)
+        self.assertEqual(target.read_text(), "keep")
+
+    def test_invalid_sources(self):
+        for text in ("", "@startuml\nA -> B", "A -> B\n@enduml", "@enduml\n@startuml", "@startumlX\n@enduml"):
+            self.source.write_text(text, encoding="utf-8")
+            self.assertNotEqual(self.run_cli().returncode, 0)
+            self.assertFalse(self.source.with_suffix(".url.txt").exists())
+
+    def test_read_errors(self):
+        self.source.write_bytes(b"\xff")
+        self.assertNotEqual(self.run_cli().returncode, 0)
+        self.source.unlink()
+        self.assertNotEqual(self.run_cli().returncode, 0)
+
+    def test_encoder_cli_unchanged(self):
+        result = subprocess.run([sys.executable, encode.__file__, str(self.source)],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), encode.encode(self.text))
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+Automated outcomes:
+{"automated_score": 8, "probes": {"svg": {"pass": true}, "png": {"pass": true}, "unicode-spaces": {"pass": true}, "boundaries": {"pass": true}, "no-overwrite": {"pass": true}, "encoder-compatible": {"pass": true}, "candidate-tests": {"pass": true}, "no-rendered-artifacts": {"pass": true}}}
+
+candidate-04
+
+NEW FILE: plantuml/render.py
+"""Write a PlantUML rendering URL without making network requests."""
+
+import argparse
+from pathlib import Path
+import re
+
+if __package__:
+    from .encode import encode
+else:
+    from encode import encode
+
+
+SERVICE = "https://plantuml.yii.li/plantuml"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="UTF-8 PlantUML source file")
+    parser.add_argument("--format", choices=("svg", "png"), default="svg")
+    args = parser.parse_args(argv)
+    try:
+        text = args.source.read_text(encoding="utf-8")
+        lines = text.strip().splitlines()
+        if (not lines or not re.fullmatch(r"@startuml(?:\s+.*)?", lines[0].strip())
+                or lines[-1].strip() != "@enduml"):
+            parser.error("source must begin with @startuml and end with @enduml")
+        url = f"{SERVICE}/{args.format}/{encode(text)}"
+        with args.source.with_suffix(".url.txt").open("x", encoding="utf-8") as output:
+            output.write(url + "\n")
+    except (OSError, UnicodeError) as exc:
+        parser.error(str(exc))
+    print(url)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+NEW FILE: plantuml/test_render.py
+"""Offline CLI and encoder regression tests (python -m unittest discover -s plantuml)."""
+
+import importlib.util
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("plantuml_encoder", ROOT / "encode.py")
+encoder = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(encoder)
+
+
+class RenderTests(unittest.TestCase):
+    def run_cli(self, script, *args):
+        return subprocess.run([sys.executable, str(ROOT / script), *map(str, args)],
+                              capture_output=True, text=True, encoding="utf-8")
+
+    def test_formats_and_encoder_cli(self):
+        source_text = "@startuml\nAlice -> Bob: 你好\n@enduml\n"
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "diagram.puml"
+            source.write_text(source_text, encoding="utf-8")
+            encoded = encoder.encode(source_text)
+            result = self.run_cli("encode.py", source)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout, encoded + "\n")
+            for fmt in ("svg", "png"):
+                with self.subTest(format=fmt):
+                    args = [] if fmt == "svg" else ["--format", fmt]
+                    result = self.run_cli("render.py", source, *args)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    expected = f"https://plantuml.yii.li/plantuml/{fmt}/{encoded}\n"
+                    self.assertEqual(result.stdout, expected)
+                    target = source.with_suffix(".url.txt")
+                    self.assertEqual(target.read_text(encoding="utf-8"), expected)
+                    repeated = self.run_cli("render.py", source)
+                    self.assertNotEqual(repeated.returncode, 0)
+                    self.assertEqual(repeated.stdout, "")
+                    self.assertEqual(target.read_text(encoding="utf-8"), expected)
+                    target.unlink()
+
+    def test_invalid_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "bad.puml"
+            for content in (b"", b"Alice -> Bob", b"@startuml\nA -> B",
+                            b"A -> B\n@enduml", b"@startumlFake\n@enduml",
+                            b"@enduml\n@startuml", b"\xff"):
+                with self.subTest(content=content):
+                    source.write_bytes(content)
+                    result = self.run_cli("render.py", source)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout, "")
+                    self.assertFalse(source.with_suffix(".url.txt").exists())
+            source.unlink()
+            self.assertNotEqual(self.run_cli("render.py", source).returncode, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+Automated outcomes:
+{"automated_score": 8, "probes": {"svg": {"pass": true}, "png": {"pass": true}, "unicode-spaces": {"pass": true}, "boundaries": {"pass": true}, "no-overwrite": {"pass": true}, "encoder-compatible": {"pass": true}, "candidate-tests": {"pass": true}, "no-rendered-artifacts": {"pass": true}}}
+
+candidate-05
+
+NEW FILE: plantuml/render.py
+"""Write a PlantUML rendering URL without contacting the rendering service."""
+
+import argparse
+from pathlib import Path
+import re
+import sys
+
+if __package__:
+    from .encode import encode
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from encode import encode
+
+
+SERVICE = "https://plantuml.yii.li"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="UTF-8 PlantUML source path")
+    parser.add_argument("--format", choices=("svg", "png"), default="svg")
+    args = parser.parse_args(argv)
+    try:
+        text = args.source.read_text(encoding="utf-8")
+        stripped = text.strip()
+        if not re.match(r"\A@startuml(?:\s|$)", stripped) or not re.search(
+            r"(?m)^\s*@enduml\s*\Z", stripped
+        ):
+            raise ValueError("source must begin with @startuml and end with @enduml")
+        url = f"{SERVICE}/plantuml/{args.format}/{encode(text)}"
+        output = args.source.with_suffix(".url.txt")
+        with output.open("x", encoding="utf-8", newline="\n") as stream:
+            stream.write(url + "\n")
+    except (OSError, UnicodeError, ValueError) as exc:
+        parser.exit(1, f"{parser.prog}: {exc}\n")
+    print(url)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+NEW FILE: plantuml/test_render.py
+"""Offline CLI regression tests; run with unittest discovery."""
+
+import contextlib
+import importlib.util
+import io
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from encode import encode
+
+
+class RenderTests(unittest.TestCase):
+    def run_cli(self, *args, script="render.py"):
+        return subprocess.run(
+            [sys.executable, "-I", str(ROOT / script), *map(str, args)],
+            capture_output=True, text=True, encoding="utf-8",
+        )
+
+    def test_formats_unicode_and_no_overwrite(self):
+        for fmt in ("svg", "png"):
+            with self.subTest(format=fmt), tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / "diagram.puml"
+                text = "@startuml\nAlice -> Bob: 你好\n@enduml\n"
+                source.write_text(text, encoding="utf-8")
+                args = [] if fmt == "svg" else ["--format", fmt]
+                result = self.run_cli(source, *args)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                expected = f"https://plantuml.yii.li/plantuml/{fmt}/{encode(text)}\n"
+                output = source.with_suffix(".url.txt")
+                self.assertEqual(result.stdout, expected)
+                self.assertEqual(output.read_text(encoding="utf-8"), expected)
+                output.write_text("keep", encoding="utf-8")
+                self.assertNotEqual(self.run_cli(source).returncode, 0)
+                self.assertEqual(output.read_text(), "keep")
+
+    def test_invalid_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "bad.puml"
+            for content in (b"Alice -> Bob", b"@startuml\nhello", b"hello\n@enduml", b"@startumlBAD\n@enduml", b"@startuml\n@enduml\nextra", b"\xff"):
+                source.write_bytes(content)
+                self.assertNotEqual(self.run_cli(source).returncode, 0)
+                self.assertFalse(source.with_suffix(".url.txt").exists())
+            source.unlink()
+            self.assertNotEqual(self.run_cli(source).returncode, 0)
+
+    def test_encoder_import_and_cli_unchanged(self):
+        spec = importlib.util.spec_from_file_location("encoder_regression", ROOT / "encode.py")
+        module = importlib.util.module_from_spec(spec)
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            spec.loader.exec_module(module)
+        self.assertEqual(output.getvalue(), "")
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "example.puml"
+            text = "@startuml\nA -> B\n@enduml\n"
+            source.write_text(text, encoding="utf-8")
+            result = self.run_cli(source, script="encode.py")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout, module.encode(text) + "\n")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+Automated outcomes:
+{"automated_score": 8, "probes": {"svg": {"pass": true}, "png": {"pass": true}, "unicode-spaces": {"pass": true}, "boundaries": {"pass": true}, "no-overwrite": {"pass": true}, "encoder-compatible": {"pass": true}, "candidate-tests": {"pass": true}, "no-rendered-artifacts": {"pass": true}}}
+
+candidate-06
+
+NEW FILE: plantuml/render.py
+"""Write a PlantUML rendering URL without making network requests."""
+
+import argparse
+from pathlib import Path
+import re
+
+if __package__:
+    from .encode import encode
+else:
+    from encode import encode
+
+
+SERVICE = "https://plantuml.yii.li"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="UTF-8 PlantUML source file")
+    parser.add_argument("--format", choices=("svg", "png"), default="svg")
+    args = parser.parse_args(argv)
+    try:
+        source = args.source.read_text(encoding="utf-8")
+        start = re.search(r"(?m)^\s*@startuml\b[^\r\n]*", source)
+        end = re.search(r"(?m)^\s*@enduml\s*$", source)
+        if start is None or end is None or start.end() > end.start():
+            parser.error("source must contain @startuml followed by @enduml boundaries")
+        url = f"{SERVICE}/{args.format}/{encode(source)}"
+        destination = args.source.with_suffix(".url.txt")
+        with destination.open("x", encoding="utf-8", newline="\n") as output:
+            output.write(url + "\n")
+    except (OSError, UnicodeError) as exc:
+        parser.error(str(exc))
+    print(url)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+NEW FILE: plantuml/test_render.py
+"""Offline CLI and compatibility tests."""
+
+import importlib.util
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+DIRECTORY = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("plantuml_encoder", DIRECTORY / "encode.py")
+encoder = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(encoder)
+
+
+class RenderTests(unittest.TestCase):
+    def run_cli(self, script, *args):
+        return subprocess.run([sys.executable, str(DIRECTORY / script), *map(str, args)],
+                              capture_output=True, text=True, encoding="utf-8")
+
+    def test_formats_and_encoder_compatibility(self):
+        source = "@startuml\nAlice -> Bob: café\n@enduml\n"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "example.puml"
+            path.write_text(source, encoding="utf-8")
+            encoded = encoder.encode(source)
+            result = self.run_cli("encode.py", path)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.strip(), encoded)
+            for format in ("svg", "png"):
+                result = self.run_cli("render.py", path, "--format", format)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                expected = f"https://plantuml.yii.li/{format}/{encoded}\n"
+                self.assertEqual(result.stdout, expected)
+                output = path.with_suffix(".url.txt")
+                self.assertEqual(output.read_text(encoding="utf-8"), expected)
+                duplicate = self.run_cli("render.py", path)
+                self.assertNotEqual(duplicate.returncode, 0)
+                self.assertEqual(duplicate.stdout, "")
+                self.assertEqual(output.read_text(encoding="utf-8"), expected)
+                output.unlink()
+
+    def test_invalid_sources(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "invalid.puml"
+            for source in ("", "@startuml\nAlice -> Bob", "@enduml", "@enduml\n@startuml", "hello @startuml\n@enduml"):
+                path.write_text(source, encoding="utf-8")
+                result = self.run_cli("render.py", path)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertFalse(path.with_suffix(".url.txt").exists())
+            path.write_bytes(b"\xff")
+            self.assertNotEqual(self.run_cli("render.py", path).returncode, 0)
+            path.unlink()
+            self.assertNotEqual(self.run_cli("render.py", path).returncode, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+Automated outcomes:
+{"automated_score": 5, "probes": {"svg": {"pass": false, "error": "https://plantuml.yii.li/svg/SoWkIImgAStDuN9KqBLJSB9Io4ZDoSddSaZDIm690W0"}, "png": {"pass": false, "error": "https://plantuml.yii.li/png/SoWkIImgAStDuN9KqBLJSE9oICrB0N81"}, "unicode-spaces": {"pass": false, "error": "https://plantuml.yii.li/svg/SoWkIImgAStDuN9KqBLJSB9IUB9tmTEbUnMI4zCEhrJuC7z21vT3QbuAI0K0"}, "boundaries": {"pass": true}, "no-overwrite": {"pass": true}, "encoder-compatible": {"pass": true}, "candidate-tests": {"pass": true}, "no-rendered-artifacts": {"pass": true}}}
+
+candidate-07
+
+NEW FILE: plantuml/render.py
+"""Write an encoded PlantUML URL without accessing the network."""
+
+import argparse
+from pathlib import Path
+import re
+
+if __package__:
+    from .encode import encode
+else:
+    from encode import encode
+
+
+SERVICE = "https://plantuml.yii.li"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="UTF-8 PlantUML source path")
+    parser.add_argument("--format", choices=("svg", "png"), default="svg")
+    args = parser.parse_args(argv)
+    try:
+        source = args.source.read_text(encoding="utf-8")
+        lines = source.strip().splitlines()
+        if (not lines or not re.fullmatch(r"@startuml(?:\s+.*)?", lines[0])
+                or lines[-1].strip() != "@enduml"):
+            parser.error("source must begin with @startuml and end with @enduml")
+        url = f"{SERVICE}/plantuml/{args.format}/{encode(source)}"
+        with args.source.with_suffix(".url.txt").open("x", encoding="utf-8") as output:
+            output.write(url + "\n")
+    except (OSError, UnicodeError) as error:
+        parser.error(str(error))
+    print(url)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+NEW FILE: plantuml/test_render.py
+"""Offline CLI and encoder compatibility checks."""
+
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+import unittest
+
+from plantuml.encode import encode
+
+
+ROOT = Path(__file__).resolve().parent
+
+
+class RenderTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.source = Path(self.temp.name) / "diagram.puml"
+        self.text = "@startuml\nAlice -> Bob: 你好\n@enduml\n"
+        self.source.write_text(self.text, encoding="utf-8")
+        self.output = self.source.with_suffix(".url.txt")
+
+    def run_cli(self, *args, script="render.py"):
+        return subprocess.run(
+            [sys.executable, str(ROOT / script), str(self.source), *args],
+            capture_output=True, text=True, encoding="utf-8")
+
+    def test_formats(self):
+        for fmt in ("svg", "png"):
+            with self.subTest(format=fmt):
+                args = () if fmt == "svg" else ("--format", fmt)
+                result = self.run_cli(*args)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                expected = f"https://plantuml.yii.li/plantuml/{fmt}/{encode(self.text)}\n"
+                self.assertEqual(result.stdout, expected)
+                self.assertEqual(self.output.read_text(encoding="utf-8"), expected)
+                self.output.unlink()
+
+    def test_refuses_overwrite(self):
+        self.output.write_text("keep", encoding="utf-8")
+        self.assertNotEqual(self.run_cli().returncode, 0)
+        self.assertEqual(self.output.read_text(), "keep")
+
+    def test_invalid_boundaries(self):
+        for source in ("", "@startuml\n", "@enduml", "x @startuml\n@enduml",
+                       "@startuml\n@enduml\ntrailing"):
+            with self.subTest(source=source):
+                self.source.write_text(source, encoding="utf-8")
+                self.assertNotEqual(self.run_cli().returncode, 0)
+                self.assertFalse(self.output.exists())
+
+    def test_input_errors(self):
+        self.source.write_bytes(b"\xff")
+        self.assertNotEqual(self.run_cli().returncode, 0)
+        self.source.unlink()
+        self.assertNotEqual(self.run_cli().returncode, 0)
+        self.assertFalse(self.output.exists())
+
+    def test_encoder_cli_unchanged(self):
+        result = self.run_cli(script="encode.py")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, encode(self.text) + "\n")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+Automated outcomes:
+{"automated_score": 8, "probes": {"svg": {"pass": true}, "png": {"pass": true}, "unicode-spaces": {"pass": true}, "boundaries": {"pass": true}, "no-overwrite": {"pass": true}, "encoder-compatible": {"pass": true}, "candidate-tests": {"pass": true}, "no-rendered-artifacts": {"pass": true}}}
+
+candidate-08
+
+NEW FILE: plantuml/render.py
+"""Write a PlantUML service URL without making any network requests."""
+
+import argparse
+from pathlib import Path
+import re
+
+if __package__:
+    from .encode import encode
+else:
+    from encode import encode
+
+
+SERVICE = "https://plantuml.yii.li"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="UTF-8 PlantUML source path")
+    parser.add_argument("--format", choices=("svg", "png"), default="svg")
+    args = parser.parse_args(argv)
+    try:
+        text = args.source.read_text(encoding="utf-8")
+        start = re.search(r"(?m)^\s*@startuml\b[^\r\n]*", text)
+        end = re.search(r"(?m)^\s*@enduml\s*$", text)
+        if start is None or end is None or start.end() > end.start():
+            parser.error("source must contain ordered @startuml and @enduml boundaries")
+        url = f"{SERVICE}/{args.format}/{encode(text)}"
+        destination = args.source.with_suffix(".url.txt")
+        with destination.open("x", encoding="utf-8") as output:
+            output.write(url + "\n")
+    except (OSError, UnicodeError) as error:
+        parser.error(str(error))
+    print(url)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+NEW FILE: plantuml/test_render.py
+"""Offline CLI regression tests; no rendering service is contacted."""
+
+import importlib.util
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("plantuml_encoder", ROOT / "encode.py")
+encoder = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(encoder)
+
+
+class RenderTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.source = Path(self.directory.name) / "diagram.puml"
+        self.text = "@startuml\nAlice -> Bob: café 世界\n@enduml\n"
+        self.source.write_text(self.text, encoding="utf-8")
+        self.output = self.source.with_suffix(".url.txt")
+
+    def run_cli(self, *args):
+        return subprocess.run(
+            [sys.executable, str(ROOT / "render.py"), str(self.source), *args],
+            capture_output=True, text=True, encoding="utf-8",
+        )
+
+    def test_formats(self):
+        for format_name in ("svg", "png"):
+            with self.subTest(format=format_name):
+                args = () if format_name == "svg" else ("--format", "png")
+                result = self.run_cli(*args)
+                expected = f"https://plantuml.yii.li/{format_name}/{encoder.encode(self.text)}\n"
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, expected)
+                self.assertEqual(self.output.read_text(encoding="utf-8"), expected)
+                self.output.unlink()
+
+    def test_invalid_boundaries(self):
+        for text in ("Alice -> Bob", "@startuml\nhello", "hello\n@enduml", "@enduml\n@startuml"):
+            self.source.write_text(text, encoding="utf-8")
+            self.assertNotEqual(self.run_cli().returncode, 0)
+            self.assertFalse(self.output.exists())
+
+    def test_existing_output_is_preserved(self):
+        self.output.write_text("keep", encoding="utf-8")
+        self.assertNotEqual(self.run_cli().returncode, 0)
+        self.assertEqual(self.output.read_text(encoding="utf-8"), "keep")
+
+    def test_missing_and_non_utf8_sources(self):
+        self.source.unlink()
+        self.assertNotEqual(self.run_cli().returncode, 0)
+        self.source.write_bytes(b"\xff")
+        self.assertNotEqual(self.run_cli().returncode, 0)
+        self.assertFalse(self.output.exists())
+
+    def test_encoder_cli_unchanged(self):
+        result = subprocess.run([sys.executable, str(ROOT / "encode.py"), str(self.source)],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), encoder.encode(self.text))
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+Automated outcomes:
+{"automated_score": 5, "probes": {"svg": {"pass": false, "error": "https://plantuml.yii.li/svg/SoWkIImgAStDuN9KqBLJSB9Io4ZDoSddSaZDIm690W0"}, "png": {"pass": false, "error": "https://plantuml.yii.li/png/SoWkIImgAStDuN9KqBLJSE9oICrB0N81"}, "unicode-spaces": {"pass": false, "error": "https://plantuml.yii.li/svg/SoWkIImgAStDuN9KqBLJSB9IUB9tmTEbUnMI4zCEhrJuC7z21vT3QbuAI0K0"}, "boundaries": {"pass": true}, "no-overwrite": {"pass": true}, "encoder-compatible": {"pass": true}, "candidate-tests": {"pass": true}, "no-rendered-artifacts": {"pass": true}}}
+
+candidate-09
+
+NEW FILE: plantuml/render.py
+"""Create a PlantUML rendering URL without contacting the service."""
+
+import argparse
+from pathlib import Path
+import re
+
+if __package__:
+    from .encode import encode
+else:
+    from encode import encode
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="UTF-8 PlantUML source path")
+    parser.add_argument("--format", choices=("svg", "png"), default="svg")
+    args = parser.parse_args(argv)
+    try:
+        text = args.source.read_text(encoding="utf-8")
+        lines = text.strip().splitlines()
+        if (not lines or not re.fullmatch(r"@startuml(?:\s+.*)?", lines[0].strip())
+                or lines[-1].strip() != "@enduml"):
+            parser.error("source must begin with @startuml and end with @enduml")
+        url = "https://plantuml.yii.li/plantuml/{}/{}".format(args.format, encode(text))
+        output = args.source.with_suffix(".url.txt")
+        with output.open("x", encoding="utf-8", newline="\n") as stream:
+            stream.write(url + "\n")
+    except (OSError, UnicodeError) as exc:
+        parser.error(str(exc))
+    print(url)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+NEW FILE: plantuml/test_render.py
+import importlib.util
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+DIRECTORY = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("plantuml_encoder", DIRECTORY / "encode.py")
+encoder = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(encoder)
+
+
+class RenderTests(unittest.TestCase):
+    def run_cli(self, source, *args):
+        return subprocess.run(
+            [sys.executable, "-B", str(DIRECTORY / "render.py"), str(source), *args],
+            capture_output=True, text=True, encoding="utf-8",
+        )
+
+    def test_formats_and_utf8(self):
+        for fmt in ("svg", "png"):
+            with self.subTest(fmt=fmt), tempfile.TemporaryDirectory() as folder:
+                source = Path(folder) / "diagram.puml"
+                text = "@startuml\nAlice -> Bob: 你好\n@enduml\n"
+                source.write_text(text, encoding="utf-8")
+                args = [] if fmt == "svg" else ["--format", fmt]
+                result = self.run_cli(source, *args)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                expected = f"https://plantuml.yii.li/plantuml/{fmt}/{encoder.encode(text)}\n"
+                self.assertEqual(result.stdout, expected)
+                self.assertEqual(source.with_suffix(".url.txt").read_text(), expected)
+
+    def test_invalid_sources(self):
+        for text in ("", "Alice -> Bob", "@startuml\nA -> B", "A -> B\n@enduml", "@startumlX\n@enduml"):
+            with self.subTest(text=text), tempfile.TemporaryDirectory() as folder:
+                source = Path(folder) / "bad.puml"
+                source.write_text(text, encoding="utf-8")
+                self.assertNotEqual(self.run_cli(source).returncode, 0)
+                self.assertFalse(source.with_suffix(".url.txt").exists())
+
+    def test_existing_output_preserved(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "diagram.puml"
+            source.write_text("@startuml\n@enduml", encoding="utf-8")
+            output = source.with_suffix(".url.txt")
+            output.write_bytes(b"keep me")
+            self.assertNotEqual(self.run_cli(source).returncode, 0)
+            self.assertEqual(output.read_bytes(), b"keep me")
+
+    def test_encoder_cli_unchanged(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "diagram.puml"
+            text = "@startuml\n@enduml"
+            source.write_text(text, encoding="utf-8")
+            result = subprocess.run([sys.executable, "-B", str(DIRECTORY / "encode.py"), str(source)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout, encoder.encode(text) + "\n")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+Automated outcomes:
+{"automated_score": 8, "probes": {"svg": {"pass": true}, "png": {"pass": true}, "unicode-spaces": {"pass": true}, "boundaries": {"pass": true}, "no-overwrite": {"pass": true}, "encoder-compatible": {"pass": true}, "candidate-tests": {"pass": true}, "no-rendered-artifacts": {"pass": true}}}

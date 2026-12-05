@@ -1,0 +1,132 @@
+[
+  {
+    "path": "README.md",
+    "before": 3099,
+    "after": 1484
+  },
+  {
+    "path": "agy/SKILL.md",
+    "before": 5339,
+    "after": 5339
+  },
+  {
+    "path": "audit/SKILL.md",
+    "before": 4005,
+    "after": 4005
+  },
+  {
+    "path": "cctv-h5e-download/SKILL.md",
+    "before": 4283,
+    "after": 4094
+  },
+  {
+    "path": "cctv-h5e-download/agents/openai.yaml",
+    "before": 205,
+    "after": 205
+  },
+  {
+    "path": "cctv-h5e-download/references/cctv-h5e-method.md",
+    "before": 3487,
+    "after": 3401
+  },
+  {
+    "path": "cdb-debugging/SKILL.md",
+    "before": 5880,
+    "after": 6004
+  },
+  {
+    "path": "cmake-build/SKILL.md",
+    "before": 1150,
+    "after": 1150
+  },
+  {
+    "path": "codex/SKILL.md",
+    "before": 6648,
+    "after": 6648
+  },
+  {
+    "path": "commit/SKILL.md",
+    "before": 3739,
+    "after": 3739
+  },
+  {
+    "path": "cpp-core-guidelines-review/SKILL.md",
+    "before": 6143,
+    "after": 6143
+  },
+  {
+    "path": "cpp-core-guidelines-review/references/CppCoreGuidelines.md",
+    "before": 841421,
+    "after": 841421
+  },
+  {
+    "path": "cpp-core-guidelines-review/references/checklist.md",
+    "before": 12507,
+    "after": 12507
+  },
+  {
+    "path": "cpp-core-guidelines-review/references/how-to-update.md",
+    "before": 643,
+    "after": 648
+  },
+  {
+    "path": "devicehub-operator/SKILL.md",
+    "before": 6133,
+    "after": 6133
+  },
+  {
+    "path": "devicehub-operator/references/permissions.md",
+    "before": 3296,
+    "after": 3296
+  },
+  {
+    "path": "firefox-browse/SKILL.md",
+    "before": 9739,
+    "after": 4915
+  },
+  {
+    "path": "firefox-browse/agents/openai.yaml",
+    "before": 216,
+    "after": 216
+  },
+  {
+    "path": "jira-issue-resolver/SKILL.md",
+    "before": 34373,
+    "after": 34373
+  },
+  {
+    "path": "jira/SKILL.md",
+    "before": 14073,
+    "after": 14073
+  },
+  {
+    "path": "multi-agent-discuss/SKILL.md",
+    "before": 5500,
+    "after": 5500
+  },
+  {
+    "path": "multi-agent-review-code/SKILL.md",
+    "before": 24935,
+    "after": 24849
+  },
+  {
+    "path": "multi-agent-review-plan/SKILL.md",
+    "before": 25422,
+    "after": 25336
+  },
+  {
+    "path": "pkg-go-dev/SKILL.md",
+    "before": 5428,
+    "after": 3298
+  },
+  {
+    "path": "plantuml/SKILL.md",
+    "before": 4483,
+    "after": 0
+  },
+  {
+    "path": "resolve-github-issue/SKILL.md",
+    "before": 13438,
+    "after": 13438
+  }
+]

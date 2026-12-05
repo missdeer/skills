@@ -12,7 +12,7 @@ Use the official CCTV browser JavaScript/WASM pipeline locally instead of trying
 1. Capture the real H5e media playlist from a Chrome page running with remote debugging.
 2. Download all TS fragments to `ts_temp`.
 3. Patch `vhs_drm2.min.js` to expose the CCTV transmux worker factory and video wrapper codec.
-4. Feed local TS files to the official worker in batches, with `mediaTagID: "_video_player"` and periodic worker resets.
+4. Feed local TS files to the official worker in batches.
 5. Remux the resulting fMP4 fragments to MP4 and validate with `ffmpeg -xerror`.
 
 ## Required Tools
@@ -56,14 +56,10 @@ node <skill>/scripts/make_vhs_driver_patch.mjs --input vhs_drm2.min.js --output 
 4. Convert local TS to fMP4 fragments using the official worker:
 
 ```powershell
-node <skill>/scripts/process_local_ts_with_worker.mjs --page-url "<CCTV page URL>" --ts-dir ts_temp --out-dir worker_out --driver vhs_drm2.driver.js --reset-every 50
+node <skill>/scripts/process_local_ts_with_worker.mjs --page-url "<CCTV page URL>" --ts-dir ts_temp --out-dir worker_out --driver vhs_drm2.driver.js
 ```
 
-Important invariants:
-
-- Use `mediaTagID: "_video_player"` unless a fresh worker-init capture proves otherwise.
-- Use `remux:false`, `alignGopsAtEnd:false`, `keepOriginalTimestamps:true`, `loaderType:"main"`.
-- Reset the worker periodically. A single worker can drift after many fragments and produce locally corrupted video even when early segments look correct. `--reset-every 50` is the verified default.
+Keep the script defaults unless a fresh worker-init capture proves CCTV changed them. A single worker can drift after many fragments even when early segments look correct; see the debugging reference for recovery.
 
 5. Clean duplicate init segments, remux, and validate:
 

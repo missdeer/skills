@@ -67,7 +67,7 @@ Before starting, determine which of the three scenarios applies to the agent cur
 
 ## Prompt Length Budget (Hard Gate)
 
-The prompt handed to each reviewer must stay **≤50 lines**, and must **never exceed 80 lines** — counting the prefix line, the shared body, and every interpolated value. Long prompts bury the instructions that matter and measurably degrade review quality.
+The prompt handed to each reviewer must stay **≤50 lines**, and must **never exceed 80 lines** — counting the prefix line, the shared body, and every interpolated value.
 
 - **Never inline bulk content.** Material under review (diffs, logs, prior findings, user-supplied context) goes into a file the reviewer reads itself; the prompt carries only the path plus a one-line instruction. This is why Step 1 has reviewers run `<DIFF_CMD>` themselves rather than embedding the diff.
 - If `<ARGS>` or `<DISMISSED_LIST>` exceeds ~5 lines, write it to `./tmp/review-args-<ts>.txt` / `./tmp/review-dismissed-<ts>.txt` with a built-in file tool and reference the path instead of inlining it.

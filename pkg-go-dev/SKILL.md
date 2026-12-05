@@ -16,62 +16,11 @@ Base URL: `https://pkg.go.dev/v1beta` — all endpoints are stateless `GET`s and
 
 Use this skill whenever you need authoritative information about a Go module/package from pkg.go.dev: docs, synopsis, latest/historical versions, exported symbols, imports, importers, vulnerabilities, or full-text search. Do NOT scrape the HTML pages — call the API.
 
-## Quick recipe
+## Helper
 
-Always pipe through `jq` for readable output. Use the helper at `scripts/pkggo.sh` for common queries, or call `curl` directly.
+Run `bash <skill-dir>/scripts/pkggo.sh --help` for commands and query flags. The helper formats JSON when `jq` is available.
 
-```bash
-# helper (relative to repo root or use absolute path)
-scripts/pkggo.sh package github.com/google/go-cmp/cmp
-scripts/pkggo.sh search uuid
-scripts/pkggo.sh versions github.com/google/go-cmp
-scripts/pkggo.sh symbols github.com/google/go-cmp/cmp
-scripts/pkggo.sh module github.com/google/go-cmp --readme
-scripts/pkggo.sh vulns golang.org/x/net
-scripts/pkggo.sh imported-by github.com/google/go-cmp/cmp
-scripts/pkggo.sh docs github.com/google/go-cmp/cmp        # docs as markdown
-```
-
-## Endpoints
-
-| Endpoint | Purpose |
-|----------|---------|
-| `GET /package/{path}` | Package metadata, optionally docs/imports/licenses |
-| `GET /module/{path}` | Module metadata, optionally go.mod/README/licenses |
-| `GET /packages/{path}` | List packages in a module |
-| `GET /versions/{path}` | Versions of a module (descending) |
-| `GET /symbols/{path}` | Exported symbols of a package |
-| `GET /imported-by/{path}` | External packages that import this one |
-| `GET /vulns/{path}` | Vulnerabilities from the Go vuln DB |
-| `GET /search?q={q}` | Full-text search; add `symbol=` for symbol search |
-
-### Common query parameters
-
-- `version=` — semver (`v1.2.3`), or branch (`master`/`main`), or `latest`. Default: latest tagged.
-- `module=` — required when a package path is ambiguous across modules; the API returns a candidates list rather than guessing.
-- `goos=`, `goarch=` — build context for symbols/docs.
-- `doc=text|html|md` — format for package docs.
-- `examples=true`, `imports=true`, `licenses=true`, `readme=true` — opt-in fields.
-- Pagination: `limit=`, `token=` (use `nextPageToken` from previous response), `filter=` (regex).
-
-## Curl examples
-
-```bash
-# Latest package metadata + docs in markdown, with examples and imports
-curl -s "https://pkg.go.dev/v1beta/package/github.com/google/go-cmp/cmp?doc=md&examples=true&imports=true" | jq .
-
-# Module README and go.mod for a specific version
-curl -s "https://pkg.go.dev/v1beta/module/github.com/google/go-cmp?version=v0.7.0&readme=true" | jq .
-
-# Symbol search across pkg.go.dev
-curl -s "https://pkg.go.dev/v1beta/search?q=context&symbol=WithCancel&limit=10" | jq '.items'
-
-# All known vulnerabilities for a module
-curl -s "https://pkg.go.dev/v1beta/vulns/golang.org/x/net" | jq '.items[] | {id, summary, fixedVersion}'
-
-# Ambiguous package path → API returns candidates
-curl -s "https://pkg.go.dev/v1beta/package/example.com/a/b/c" | jq '.candidates'
-```
+Versions default to the latest tag; explicit versions accept tags, branches or `latest`. Use `module=` when a package is ambiguous across modules. `goos=` and `goarch=` select the build context. Response fields such as docs, imports and licenses are opt-in.
 
 ## Response shapes (key fields)
 
@@ -89,4 +38,4 @@ curl -s "https://pkg.go.dev/v1beta/package/example.com/a/b/c" | jq '.candidates'
 - Branch versions (`?version=master`) auto-resolve to a pseudo-version string in the response.
 - Pagination: keep calling with `token=<nextPageToken>` until the field is absent/empty.
 - For non-200 responses, parse the `Error` schema rather than treating the body as the success shape.
-- Do not invent endpoints — only the eight above are supported.
+- Do not invent endpoints; use the helper or official OpenAPI spec.

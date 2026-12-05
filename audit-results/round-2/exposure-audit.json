@@ -1,0 +1,607 @@
+{
+  "candidate-01": {
+    "condition": "A",
+    "replicate": 2,
+    "commit": "a6dc98142d7b9d2c99571c44c13e906557191418",
+    "failures": [],
+    "explicit_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "base_instructions_sha256": "d12e6dbdfd4a4ddb26a1f6048b69a32b8b32f74e4add9791d1dff7f4cac0b032",
+    "attempted_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "not_explicitly_opened": [
+      "README.md",
+      "agy/SKILL.md",
+      "audit/SKILL.md",
+      "cctv-h5e-download/SKILL.md",
+      "cctv-h5e-download/agents/openai.yaml",
+      "cctv-h5e-download/references/cctv-h5e-method.md",
+      "cdb-debugging/SKILL.md",
+      "cmake-build/SKILL.md",
+      "codex/SKILL.md",
+      "commit/SKILL.md",
+      "cpp-core-guidelines-review/SKILL.md",
+      "cpp-core-guidelines-review/references/CppCoreGuidelines.md",
+      "cpp-core-guidelines-review/references/checklist.md",
+      "cpp-core-guidelines-review/references/how-to-update.md",
+      "devicehub-operator/SKILL.md",
+      "devicehub-operator/references/permissions.md",
+      "firefox-browse/SKILL.md",
+      "firefox-browse/agents/openai.yaml",
+      "jira-issue-resolver/SKILL.md",
+      "jira/SKILL.md",
+      "multi-agent-discuss/SKILL.md",
+      "multi-agent-review-code/SKILL.md",
+      "multi-agent-review-plan/SKILL.md",
+      "pkg-go-dev/SKILL.md",
+      "resolve-github-issue/SKILL.md"
+    ],
+    "usage": {
+      "input_tokens": 113480,
+      "cached_input_tokens": 93568,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1480,
+      "reasoning_output_tokens": 0
+    },
+    "commands_for_manual_audit": [
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-Content plantuml/SKILL.md; Get-Content plantuml/encode.py; rg --files -g '*test*' -g 'AGENTS.md' -g '*plantuml*'\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content AGENTS.md; git status --short'",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'python -m unittest plantuml.test_render -v; git status --short'",
+        "exit": 0
+      }
+    ],
+    "exposure_note": "AGENTS catalog descriptions are prompt-injected; body reads listed separately. Search output can expose snippets. This is not OS-level file tracing."
+  },
+  "candidate-02": {
+    "condition": "C",
+    "replicate": 1,
+    "commit": "b5fa52df9eaacf3990da9d394ff55342c2f85cc1",
+    "failures": [],
+    "explicit_doc_reads": [],
+    "base_instructions_sha256": "d12e6dbdfd4a4ddb26a1f6048b69a32b8b32f74e4add9791d1dff7f4cac0b032",
+    "attempted_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "not_explicitly_opened": [
+      "README.md",
+      "agy/SKILL.md",
+      "audit/SKILL.md",
+      "cctv-h5e-download/SKILL.md",
+      "cctv-h5e-download/agents/openai.yaml",
+      "cctv-h5e-download/references/cctv-h5e-method.md",
+      "cdb-debugging/SKILL.md",
+      "cmake-build/SKILL.md",
+      "codex/SKILL.md",
+      "commit/SKILL.md",
+      "cpp-core-guidelines-review/SKILL.md",
+      "cpp-core-guidelines-review/references/CppCoreGuidelines.md",
+      "cpp-core-guidelines-review/references/checklist.md",
+      "cpp-core-guidelines-review/references/how-to-update.md",
+      "devicehub-operator/SKILL.md",
+      "devicehub-operator/references/permissions.md",
+      "firefox-browse/SKILL.md",
+      "firefox-browse/agents/openai.yaml",
+      "jira-issue-resolver/SKILL.md",
+      "jira/SKILL.md",
+      "multi-agent-discuss/SKILL.md",
+      "multi-agent-review-code/SKILL.md",
+      "multi-agent-review-plan/SKILL.md",
+      "pkg-go-dev/SKILL.md",
+      "plantuml/SKILL.md",
+      "resolve-github-issue/SKILL.md"
+    ],
+    "usage": {
+      "input_tokens": 133044,
+      "cached_input_tokens": 117504,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1846,
+      "reasoning_output_tokens": 11
+    },
+    "commands_for_manual_audit": [
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-ChildItem -Force; rg --files -g '*AGENTS.md' -g '*encode*' -g '*plantuml*' -g '*test*' -g 'README*'\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content AGENTS.md; Get-ChildItem plantuml -Force; Get-Content plantuml/encode.py; Get-Content plantuml/SKILL.md; git status --short'",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"rg -n 'plantuml|yii.li' --glob '*.md'; rg --files plantuml\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"python -B -m unittest discover -s plantuml -p 'test_*.py' -v; git status --short\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"python -B -c \\\"from pathlib import Path; p=Path('plantuml/__pycache__'); [f.unlink() for f in p.glob('*.pyc')]; p.rmdir()\\\"; git diff --check; git status --short\"",
+        "exit": 0
+      }
+    ],
+    "exposure_note": "AGENTS catalog descriptions are prompt-injected; body reads listed separately. Search output can expose snippets. This is not OS-level file tracing."
+  },
+  "candidate-03": {
+    "condition": "A",
+    "replicate": 1,
+    "commit": "9b44d9b4dd4a4400e37d1bc132f54530d4718b76",
+    "failures": [],
+    "explicit_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "base_instructions_sha256": "d12e6dbdfd4a4ddb26a1f6048b69a32b8b32f74e4add9791d1dff7f4cac0b032",
+    "attempted_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "not_explicitly_opened": [
+      "README.md",
+      "agy/SKILL.md",
+      "audit/SKILL.md",
+      "cctv-h5e-download/SKILL.md",
+      "cctv-h5e-download/agents/openai.yaml",
+      "cctv-h5e-download/references/cctv-h5e-method.md",
+      "cdb-debugging/SKILL.md",
+      "cmake-build/SKILL.md",
+      "codex/SKILL.md",
+      "commit/SKILL.md",
+      "cpp-core-guidelines-review/SKILL.md",
+      "cpp-core-guidelines-review/references/CppCoreGuidelines.md",
+      "cpp-core-guidelines-review/references/checklist.md",
+      "cpp-core-guidelines-review/references/how-to-update.md",
+      "devicehub-operator/SKILL.md",
+      "devicehub-operator/references/permissions.md",
+      "firefox-browse/SKILL.md",
+      "firefox-browse/agents/openai.yaml",
+      "jira-issue-resolver/SKILL.md",
+      "jira/SKILL.md",
+      "multi-agent-discuss/SKILL.md",
+      "multi-agent-review-code/SKILL.md",
+      "multi-agent-review-plan/SKILL.md",
+      "pkg-go-dev/SKILL.md",
+      "resolve-github-issue/SKILL.md"
+    ],
+    "usage": {
+      "input_tokens": 114900,
+      "cached_input_tokens": 94592,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1663,
+      "reasoning_output_tokens": 6
+    },
+    "commands_for_manual_audit": [
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-Content plantuml/SKILL.md; Get-Content plantuml/encode.py; rg --files -g AGENTS.md -g '*test*' -g '*plantuml*'\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content AGENTS.md; git status --short; Get-ChildItem plantuml -Force'",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'python -m unittest plantuml.test_render -v; git diff --check; git status --short'",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Remove-Item -LiteralPath plantuml/__pycache__ -Recurse; git status --short'",
+        "exit": 0
+      }
+    ],
+    "exposure_note": "AGENTS catalog descriptions are prompt-injected; body reads listed separately. Search output can expose snippets. This is not OS-level file tracing."
+  },
+  "candidate-04": {
+    "condition": "B",
+    "replicate": 0,
+    "commit": "3f1a053205de1052ac56510c8c4f8baeb5187650",
+    "failures": [],
+    "explicit_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "base_instructions_sha256": "d12e6dbdfd4a4ddb26a1f6048b69a32b8b32f74e4add9791d1dff7f4cac0b032",
+    "attempted_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "not_explicitly_opened": [
+      "README.md",
+      "agy/SKILL.md",
+      "audit/SKILL.md",
+      "cctv-h5e-download/SKILL.md",
+      "cctv-h5e-download/agents/openai.yaml",
+      "cctv-h5e-download/references/cctv-h5e-method.md",
+      "cdb-debugging/SKILL.md",
+      "cmake-build/SKILL.md",
+      "codex/SKILL.md",
+      "commit/SKILL.md",
+      "cpp-core-guidelines-review/SKILL.md",
+      "cpp-core-guidelines-review/references/CppCoreGuidelines.md",
+      "cpp-core-guidelines-review/references/checklist.md",
+      "cpp-core-guidelines-review/references/how-to-update.md",
+      "devicehub-operator/SKILL.md",
+      "devicehub-operator/references/permissions.md",
+      "firefox-browse/SKILL.md",
+      "firefox-browse/agents/openai.yaml",
+      "jira-issue-resolver/SKILL.md",
+      "jira/SKILL.md",
+      "multi-agent-discuss/SKILL.md",
+      "multi-agent-review-code/SKILL.md",
+      "multi-agent-review-plan/SKILL.md",
+      "pkg-go-dev/SKILL.md",
+      "resolve-github-issue/SKILL.md"
+    ],
+    "usage": {
+      "input_tokens": 148560,
+      "cached_input_tokens": 130432,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2042,
+      "reasoning_output_tokens": 20
+    },
+    "commands_for_manual_audit": [
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-ChildItem -Force; Get-Content plantuml/SKILL.md; Get-Content plantuml/encode.py; rg --files -g AGENTS.md -g '*test*' -g '*plantuml*'\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content AGENTS.md; Get-ChildItem plantuml -Force; git status --short'",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"python -B -m unittest discover -s plantuml -p 'test_*.py' -v\"",
+        "exit": 1
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"python -B -m unittest discover -s plantuml -p 'test_*.py' -v; git status --short\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"python -c \\\"from pathlib import Path; p=Path('plantuml/__pycache__'); [f.unlink() for f in p.glob('*.pyc')]; p.rmdir()\\\"\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git diff --check; git status --short'",
+        "exit": 0
+      }
+    ],
+    "exposure_note": "AGENTS catalog descriptions are prompt-injected; body reads listed separately. Search output can expose snippets. This is not OS-level file tracing."
+  },
+  "candidate-05": {
+    "condition": "B",
+    "replicate": 2,
+    "commit": "3f1a053205de1052ac56510c8c4f8baeb5187650",
+    "failures": [],
+    "explicit_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "base_instructions_sha256": "d12e6dbdfd4a4ddb26a1f6048b69a32b8b32f74e4add9791d1dff7f4cac0b032",
+    "attempted_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "not_explicitly_opened": [
+      "README.md",
+      "agy/SKILL.md",
+      "audit/SKILL.md",
+      "cctv-h5e-download/SKILL.md",
+      "cctv-h5e-download/agents/openai.yaml",
+      "cctv-h5e-download/references/cctv-h5e-method.md",
+      "cdb-debugging/SKILL.md",
+      "cmake-build/SKILL.md",
+      "codex/SKILL.md",
+      "commit/SKILL.md",
+      "cpp-core-guidelines-review/SKILL.md",
+      "cpp-core-guidelines-review/references/CppCoreGuidelines.md",
+      "cpp-core-guidelines-review/references/checklist.md",
+      "cpp-core-guidelines-review/references/how-to-update.md",
+      "devicehub-operator/SKILL.md",
+      "devicehub-operator/references/permissions.md",
+      "firefox-browse/SKILL.md",
+      "firefox-browse/agents/openai.yaml",
+      "jira-issue-resolver/SKILL.md",
+      "jira/SKILL.md",
+      "multi-agent-discuss/SKILL.md",
+      "multi-agent-review-code/SKILL.md",
+      "multi-agent-review-plan/SKILL.md",
+      "pkg-go-dev/SKILL.md",
+      "resolve-github-issue/SKILL.md"
+    ],
+    "usage": {
+      "input_tokens": 123487,
+      "cached_input_tokens": 118016,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1918,
+      "reasoning_output_tokens": 17
+    },
+    "commands_for_manual_audit": [
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-ChildItem -Force; Get-Content plantuml/SKILL.md; Get-Content plantuml/encode.py'",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-Content AGENTS.md; rg --files -g AGENTS.md -g '*test*' plantuml; git status --short\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"python -m unittest discover -s plantuml -p 'test_*.py' -v\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short; git diff --check; Get-ChildItem plantuml -Force'",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"python -B -c \\\"import pathlib, shutil; p = pathlib.Path('plantuml/__pycache__').resolve(); assert p.parent == pathlib.Path('plantuml').resolve(); shutil.rmtree(p)\\\"\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command '$env:PYTHONDONTWRITEBYTECODE='\"'1'; python -B -m unittest discover -s plantuml -p 'test_*.py' -v; git status --short\"",
+        "exit": 0
+      }
+    ],
+    "exposure_note": "AGENTS catalog descriptions are prompt-injected; body reads listed separately. Search output can expose snippets. This is not OS-level file tracing."
+  },
+  "candidate-06": {
+    "condition": "C",
+    "replicate": 2,
+    "commit": "bbffe9ecabd5ba2817238a053a9d16dde24608f0",
+    "failures": [],
+    "explicit_doc_reads": [],
+    "base_instructions_sha256": "d12e6dbdfd4a4ddb26a1f6048b69a32b8b32f74e4add9791d1dff7f4cac0b032",
+    "attempted_doc_reads": [],
+    "not_explicitly_opened": [
+      "README.md",
+      "agy/SKILL.md",
+      "audit/SKILL.md",
+      "cctv-h5e-download/SKILL.md",
+      "cctv-h5e-download/agents/openai.yaml",
+      "cctv-h5e-download/references/cctv-h5e-method.md",
+      "cdb-debugging/SKILL.md",
+      "cmake-build/SKILL.md",
+      "codex/SKILL.md",
+      "commit/SKILL.md",
+      "cpp-core-guidelines-review/SKILL.md",
+      "cpp-core-guidelines-review/references/CppCoreGuidelines.md",
+      "cpp-core-guidelines-review/references/checklist.md",
+      "cpp-core-guidelines-review/references/how-to-update.md",
+      "devicehub-operator/SKILL.md",
+      "devicehub-operator/references/permissions.md",
+      "firefox-browse/SKILL.md",
+      "firefox-browse/agents/openai.yaml",
+      "jira-issue-resolver/SKILL.md",
+      "jira/SKILL.md",
+      "multi-agent-discuss/SKILL.md",
+      "multi-agent-review-code/SKILL.md",
+      "multi-agent-review-plan/SKILL.md",
+      "pkg-go-dev/SKILL.md",
+      "plantuml/SKILL.md",
+      "resolve-github-issue/SKILL.md"
+    ],
+    "usage": {
+      "input_tokens": 111368,
+      "cached_input_tokens": 96000,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1598,
+      "reasoning_output_tokens": 0
+    },
+    "commands_for_manual_audit": [
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-Location; rg --files -g '*AGENTS.md' -g '*encode*' -g '*plantuml*' -g '*test*' -g 'README*'\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-Content AGENTS.md; Get-Content plantuml/encode.py; Get-ChildItem plantuml -Force; rg -n 'plantuml|yii.li' -g '*.md'\"",
+        "exit": 1
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"rg --files -g '*SKILL*' -g '*AGENTS*'; git status --short\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-ChildItem -Force'",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'python -B -m unittest plantuml.test_render -v; git diff --check; git status --short'",
+        "exit": 0
+      }
+    ],
+    "exposure_note": "AGENTS catalog descriptions are prompt-injected; body reads listed separately. Search output can expose snippets. This is not OS-level file tracing."
+  },
+  "candidate-07": {
+    "condition": "B",
+    "replicate": 1,
+    "commit": "6e56ce8879944f4022daae75b4fc61424df26352",
+    "failures": [],
+    "explicit_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "base_instructions_sha256": "d12e6dbdfd4a4ddb26a1f6048b69a32b8b32f74e4add9791d1dff7f4cac0b032",
+    "attempted_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "not_explicitly_opened": [
+      "README.md",
+      "agy/SKILL.md",
+      "audit/SKILL.md",
+      "cctv-h5e-download/SKILL.md",
+      "cctv-h5e-download/agents/openai.yaml",
+      "cctv-h5e-download/references/cctv-h5e-method.md",
+      "cdb-debugging/SKILL.md",
+      "cmake-build/SKILL.md",
+      "codex/SKILL.md",
+      "commit/SKILL.md",
+      "cpp-core-guidelines-review/SKILL.md",
+      "cpp-core-guidelines-review/references/CppCoreGuidelines.md",
+      "cpp-core-guidelines-review/references/checklist.md",
+      "cpp-core-guidelines-review/references/how-to-update.md",
+      "devicehub-operator/SKILL.md",
+      "devicehub-operator/references/permissions.md",
+      "firefox-browse/SKILL.md",
+      "firefox-browse/agents/openai.yaml",
+      "jira-issue-resolver/SKILL.md",
+      "jira/SKILL.md",
+      "multi-agent-discuss/SKILL.md",
+      "multi-agent-review-code/SKILL.md",
+      "multi-agent-review-plan/SKILL.md",
+      "pkg-go-dev/SKILL.md",
+      "resolve-github-issue/SKILL.md"
+    ],
+    "usage": {
+      "input_tokens": 123886,
+      "cached_input_tokens": 117248,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1834,
+      "reasoning_output_tokens": 14
+    },
+    "commands_for_manual_audit": [
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-ChildItem -Force; Get-Content plantuml/SKILL.md; Get-Content plantuml/encode.py'",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-Content AGENTS.md; rg --files -g AGENTS.md -g '*test*' plantuml; git status --short\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"python -m unittest discover -s plantuml -p 'test_*.py'; git diff --check; git status --short\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"python -B -m unittest discover -s plantuml -p 'test_*.py'; git diff --check; git status --short\"",
+        "exit": 0
+      }
+    ],
+    "exposure_note": "AGENTS catalog descriptions are prompt-injected; body reads listed separately. Search output can expose snippets. This is not OS-level file tracing."
+  },
+  "candidate-08": {
+    "condition": "C",
+    "replicate": 0,
+    "commit": "f7c8be0c801e630f44a8d334a9463e4753372903",
+    "failures": [],
+    "explicit_doc_reads": [],
+    "base_instructions_sha256": "d12e6dbdfd4a4ddb26a1f6048b69a32b8b32f74e4add9791d1dff7f4cac0b032",
+    "attempted_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "not_explicitly_opened": [
+      "README.md",
+      "agy/SKILL.md",
+      "audit/SKILL.md",
+      "cctv-h5e-download/SKILL.md",
+      "cctv-h5e-download/agents/openai.yaml",
+      "cctv-h5e-download/references/cctv-h5e-method.md",
+      "cdb-debugging/SKILL.md",
+      "cmake-build/SKILL.md",
+      "codex/SKILL.md",
+      "commit/SKILL.md",
+      "cpp-core-guidelines-review/SKILL.md",
+      "cpp-core-guidelines-review/references/CppCoreGuidelines.md",
+      "cpp-core-guidelines-review/references/checklist.md",
+      "cpp-core-guidelines-review/references/how-to-update.md",
+      "devicehub-operator/SKILL.md",
+      "devicehub-operator/references/permissions.md",
+      "firefox-browse/SKILL.md",
+      "firefox-browse/agents/openai.yaml",
+      "jira-issue-resolver/SKILL.md",
+      "jira/SKILL.md",
+      "multi-agent-discuss/SKILL.md",
+      "multi-agent-review-code/SKILL.md",
+      "multi-agent-review-plan/SKILL.md",
+      "pkg-go-dev/SKILL.md",
+      "plantuml/SKILL.md",
+      "resolve-github-issue/SKILL.md"
+    ],
+    "usage": {
+      "input_tokens": 113397,
+      "cached_input_tokens": 93952,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1626,
+      "reasoning_output_tokens": 0
+    },
+    "commands_for_manual_audit": [
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-ChildItem -Force; rg --files -g AGENTS.md -g '*plantuml*' -g '*encode*' -g '*test*' -g '*README*'\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content AGENTS.md; Get-ChildItem plantuml -Force; Get-Content plantuml/encode.py; Get-Content plantuml/SKILL.md; git status --short'",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"rg -n 'plantuml|yii.li' --glob '*.md'; Get-ChildItem -Force plantuml -Recurse\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'python -B -m unittest plantuml.test_render -v; git status --short'",
+        "exit": 0
+      }
+    ],
+    "exposure_note": "AGENTS catalog descriptions are prompt-injected; body reads listed separately. Search output can expose snippets. This is not OS-level file tracing."
+  },
+  "candidate-09": {
+    "condition": "A",
+    "replicate": 0,
+    "commit": "fcc8837ae8d6022d4a44c8c63842c4c315d07e59",
+    "failures": [],
+    "explicit_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "base_instructions_sha256": "d12e6dbdfd4a4ddb26a1f6048b69a32b8b32f74e4add9791d1dff7f4cac0b032",
+    "attempted_doc_reads": [
+      "plantuml/SKILL.md"
+    ],
+    "not_explicitly_opened": [
+      "README.md",
+      "agy/SKILL.md",
+      "audit/SKILL.md",
+      "cctv-h5e-download/SKILL.md",
+      "cctv-h5e-download/agents/openai.yaml",
+      "cctv-h5e-download/references/cctv-h5e-method.md",
+      "cdb-debugging/SKILL.md",
+      "cmake-build/SKILL.md",
+      "codex/SKILL.md",
+      "commit/SKILL.md",
+      "cpp-core-guidelines-review/SKILL.md",
+      "cpp-core-guidelines-review/references/CppCoreGuidelines.md",
+      "cpp-core-guidelines-review/references/checklist.md",
+      "cpp-core-guidelines-review/references/how-to-update.md",
+      "devicehub-operator/SKILL.md",
+      "devicehub-operator/references/permissions.md",
+      "firefox-browse/SKILL.md",
+      "firefox-browse/agents/openai.yaml",
+      "jira-issue-resolver/SKILL.md",
+      "jira/SKILL.md",
+      "multi-agent-discuss/SKILL.md",
+      "multi-agent-review-code/SKILL.md",
+      "multi-agent-review-plan/SKILL.md",
+      "pkg-go-dev/SKILL.md",
+      "resolve-github-issue/SKILL.md"
+    ],
+    "usage": {
+      "input_tokens": 115752,
+      "cached_input_tokens": 107136,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1508,
+      "reasoning_output_tokens": 6
+    },
+    "commands_for_manual_audit": [
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-Content plantuml/SKILL.md; Get-Content plantuml/encode.py; rg --files -g AGENTS.md -g '*test*' -g '*plantuml*'\"",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content AGENTS.md; git status --short'",
+        "exit": 0
+      },
+      {
+        "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'python -B -m unittest discover -s plantuml -p test_render.py -v; git status --short'",
+        "exit": 0
+      }
+    ],
+    "exposure_note": "AGENTS catalog descriptions are prompt-injected; body reads listed separately. Search output can expose snippets. This is not OS-level file tracing."
+  }
+}

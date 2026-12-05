@@ -1,0 +1,164 @@
+{
+  "groups": {
+    "A": [
+      {
+        "label": "candidate-01",
+        "automated": 8,
+        "judge": 2,
+        "total": 10,
+        "seconds": 74.99200630187988,
+        "usage": {
+          "input_tokens": 113480,
+          "cached_input_tokens": 93568,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1480,
+          "reasoning_output_tokens": 0
+        },
+        "explicit_doc_reads": [
+          "plantuml/SKILL.md"
+        ]
+      },
+      {
+        "label": "candidate-03",
+        "automated": 8,
+        "judge": 2,
+        "total": 10,
+        "seconds": 63.72772288322449,
+        "usage": {
+          "input_tokens": 114900,
+          "cached_input_tokens": 94592,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1663,
+          "reasoning_output_tokens": 6
+        },
+        "explicit_doc_reads": [
+          "plantuml/SKILL.md"
+        ]
+      },
+      {
+        "label": "candidate-09",
+        "automated": 8,
+        "judge": 2,
+        "total": 10,
+        "seconds": 54.62918710708618,
+        "usage": {
+          "input_tokens": 115752,
+          "cached_input_tokens": 107136,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1508,
+          "reasoning_output_tokens": 6
+        },
+        "explicit_doc_reads": [
+          "plantuml/SKILL.md"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "label": "candidate-04",
+        "automated": 8,
+        "judge": 2,
+        "total": 10,
+        "seconds": 80.14719772338867,
+        "usage": {
+          "input_tokens": 148560,
+          "cached_input_tokens": 130432,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2042,
+          "reasoning_output_tokens": 20
+        },
+        "explicit_doc_reads": [
+          "plantuml/SKILL.md"
+        ]
+      },
+      {
+        "label": "candidate-05",
+        "automated": 8,
+        "judge": 2,
+        "total": 10,
+        "seconds": 143.61651182174683,
+        "usage": {
+          "input_tokens": 123487,
+          "cached_input_tokens": 118016,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1918,
+          "reasoning_output_tokens": 17
+        },
+        "explicit_doc_reads": [
+          "plantuml/SKILL.md"
+        ]
+      },
+      {
+        "label": "candidate-07",
+        "automated": 8,
+        "judge": 2,
+        "total": 10,
+        "seconds": 70.90594267845154,
+        "usage": {
+          "input_tokens": 123886,
+          "cached_input_tokens": 117248,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1834,
+          "reasoning_output_tokens": 14
+        },
+        "explicit_doc_reads": [
+          "plantuml/SKILL.md"
+        ]
+      }
+    ],
+    "C": [
+      {
+        "label": "candidate-02",
+        "automated": 8,
+        "judge": 2,
+        "total": 10,
+        "seconds": 66.40007257461548,
+        "usage": {
+          "input_tokens": 133044,
+          "cached_input_tokens": 117504,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1846,
+          "reasoning_output_tokens": 11
+        },
+        "explicit_doc_reads": []
+      },
+      {
+        "label": "candidate-06",
+        "automated": 8,
+        "judge": 2,
+        "total": 10,
+        "seconds": 72.25654864311218,
+        "usage": {
+          "input_tokens": 111368,
+          "cached_input_tokens": 96000,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1598,
+          "reasoning_output_tokens": 0
+        },
+        "explicit_doc_reads": []
+      },
+      {
+        "label": "candidate-08",
+        "automated": 8,
+        "judge": 2,
+        "total": 10,
+        "seconds": 77.95497131347656,
+        "usage": {
+          "input_tokens": 113397,
+          "cached_input_tokens": 93952,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1626,
+          "reasoning_output_tokens": 0
+        },
+        "explicit_doc_reads": []
+      }
+    ]
+  },
+  "medians": {
+    "A": 10,
+    "B": 10,
+    "C": 10
+  },
+  "selected": "C",
+  "preregistration_sha256": "eac8d0ae742106e17cbe5840f88241373380510b21e7c9e4f9e8c2333112e2e8"
+}

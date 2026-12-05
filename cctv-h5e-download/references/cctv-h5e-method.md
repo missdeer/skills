@@ -8,26 +8,15 @@ The browser path uses `vhs_drm2.min.js` plus `cctv.worker.js`. The worker transm
 
 ## Known-Good Worker Init
 
-Captured from the real CCTV page:
-
-```json
-{
-  "remux": false,
-  "alignGopsAtEnd": false,
-  "keepOriginalTimestamps": true,
-  "loaderType": "main",
-  "moduleURI": "https://player.cntv.cn/h5vod/cctv.worker.js",
-  "mediaTagID": "_video_player"
-}
-```
+The captured initialization is implemented by `scripts/worker_driver.mjs` and checked by its offline worker tests.
 
 Do not substitute the video GUID for `mediaTagID`. For the verified 2023-07-18 page, using the GUID caused corrupted output.
 
 ## Worker Reset Requirement
 
-Processing all TS fragments through one worker can drift after many fragments. In the verified case, the first decode error appeared near `00:33:54`, around fragment 203, although fragments 0-60 were clean. Starting a fresh worker at fragment 202 produced clean output for the same TS data. The durable fix was to reset the worker every 50 fragments while preserving original timestamps.
+Processing all TS fragments through one worker can drift after many fragments. In the verified case, the first decode error appeared near `00:33:54`, around fragment 203, although fragments 0-60 were clean. Starting a fresh worker at fragment 202 produced clean output for the same TS data. Periodic worker resets while preserving original timestamps fixed the corruption.
 
-Use `--reset-every 50` as the default. If validation fails later in the video, reduce to 25 and rerun.
+If validation fails later in the video with the script defaults, reduce `--reset-every` to 25 and rerun.
 
 ## Validation Rules
 

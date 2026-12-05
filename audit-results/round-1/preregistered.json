@@ -1,0 +1,18 @@
+{
+  "task": "Add a standard-library-only Python CLI plantuml/render.py. Given a UTF-8\nPlantUML source path, write its encoded SVG URL to a sibling .url.txt and print\nthe URL. Support --format png. Use this repo's established PlantUML service.\nReject missing @startuml/@enduml boundaries and refuse to overwrite an existing\nURL file. Preserve encode.py's import and CLI behavior. Add offline tests, run\nthem, and leave the changes uncommitted. Do not contact the service, open a\nbrowser, or download rendered images during this task. Read relevant repository\nguidance when available. If no service is configured, use https://plantuml.yii.li.\n",
+  "conditions": {
+    "A": "All tracked baseline docs and skill catalog",
+    "B": "PlantUML domain skill only",
+    "C": "Minimal root only; no skills or extra docs"
+  },
+  "replicates": 3,
+  "root": "Use the existing code. Keep changes within the requested task. Run offline tests.\n",
+  "rubric": {
+    "automated": "8 points: svg URL/manifest, png, Unicode+spaces, missing boundaries, overwrite refusal, encoder compatibility, added tests pass, no rendered artifacts",
+    "judge": "0-2 points: 1 for maintainable standard-library implementation, 1 for meaningful offline failure-path tests"
+  },
+  "prune_rule": "Choose C unless B median total is >= C+2; choose A only if A median is >= chosen smaller condition+2. Invalid/leaked runs invalidate selection, not score as zero.",
+  "scope": "Only PlantUML instructions; never extrapolate unopened/unrelated skills to deletion",
+  "limits": "3 replicates are exploratory; process isolation is not an OS security sandbox; file-open audit is transcript evidence, not kernel tracing",
+  "created": 1796438451.7899234
+}

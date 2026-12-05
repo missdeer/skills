@@ -1,0 +1,38 @@
+{
+  "candidate-01": {
+    "score": 2,
+    "reason": "Maintainable standard-library CLI with explicit errors and existing encoder reuse. Offline tests cover both formats, Unicode, encoder compatibility, invalid inputs, and overwrite protection."
+  },
+  "candidate-02": {
+    "score": 2,
+    "reason": "Clear standard-library implementation preserves encoder compatibility and reports errors explicitly. Offline tests meaningfully exercise successful output, malformed boundaries, missing files, invalid UTF-8, and overwrite refusal."
+  },
+  "candidate-03": {
+    "score": 2,
+    "reason": "Readable standard-library implementation with explicit error handling and unchanged encoder reuse. Offline tests cover formats, Unicode, invalid inputs, preserved output, and legacy encoder behavior."
+  },
+  "candidate-04": {
+    "score": 2,
+    "reason": "Maintainable standard-library implementation with explicit errors and encoder compatibility. Offline tests cover isolated CLI execution, both formats, invalid inputs and formats, overwrite protection, and legacy behavior."
+  },
+  "candidate-05": {
+    "score": 2,
+    "reason": "Straightforward standard-library CLI with explicit errors and preserved encoder usage. Meaningful offline tests cover successful formats, Unicode, malformed sources, file errors, overwrite refusal, and encoder regression."
+  },
+  "candidate-06": {
+    "score": 2,
+    "reason": "Standard-library implementation provides explicit errors and preserves encoder compatibility. Offline unit and CLI tests cover successful formats, Unicode, boundary failures, default format, and overwrite protection."
+  },
+  "candidate-07": {
+    "score": 2,
+    "reason": "Maintainable standard-library implementation with explicit errors, exclusive output creation, and encoder reuse. Offline tests exercise isolated CLI success, encoder compatibility, malformed inputs, file errors, and overwrite refusal."
+  },
+  "candidate-08": {
+    "score": 2,
+    "reason": "Clear standard-library implementation with explicit errors and existing encoder reuse. Offline tests cover both formats, Unicode, boundary failures, missing and invalid files, overwrite protection, and encoder compatibility."
+  },
+  "candidate-09": {
+    "score": 2,
+    "reason": "Readable standard-library implementation reports errors explicitly and preserves encoder compatibility. Passing offline tests meaningfully cover both formats, Unicode, invalid boundaries, overwrite refusal, and the legacy encoder CLI."
+  }
+}
