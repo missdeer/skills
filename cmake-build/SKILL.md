@@ -1,11 +1,11 @@
 ---
 name: cmake-build
-description: Windows-only CMake wrappers for the C++ project — build, clean, and reconfigure the selected build tree via login-shell wrappers (`cmake-build`, `cmake-clean`, `cmake-reconfigure`). Use whenever the user asks to compile / build / rebuild the project, wipe the build directory, or reconfigure after editing `CMakeLists.txt`. Do NOT invoke `cmake` / `cmake --build` / `ninja` directly — always go through these wrappers.
+description: Build, rebuild, clean, or reconfigure C++ projects on Windows, including after edits to `CMakeLists.txt`. Use the login-shell wrappers (`cmake-build`, `cmake-clean`, `cmake-reconfigure`) for recognized build directories. If no toolchain mapping matches, build only with `cmake --build "<build-dir>"`.
 ---
 
 # cmake-build
 
-Windows 专用命令，都通过 `bash -lc` 触发 login shell 里的 wrapper。**不要**直接调 `cmake` / `cmake --build` / `ninja`。
+仅适用于 Windows。构建目录匹配工具链时，通过 `bash -lc` 调用 login shell 里的 wrapper。除下文的未匹配情况外，不要直接调用 `cmake`。不要直接调用 `ninja`。
 
 ## 构建目录与工具链
 
@@ -29,8 +29,16 @@ Windows 专用命令，都通过 `bash -lc` 触发 login shell 里的 wrapper。
 
 ## 编译
 
+**匹配到工具链时**，使用 `cmake-build`。如果编译失败，保留错误信息，不要改用原生 CMake 重试。
+
 ```bash
 bash -lc "cmake-build cmake-msvc-build"
+```
+
+**未匹配到任何工具链时**，只能直接运行以下命令，将占位符替换为已配置的构建目录路径（包含 `CMakeCache.txt` 的目录）。
+
+```bash
+cmake --build "<构建目录路径>"
 ```
 
 ## 清理构建目录
@@ -41,7 +49,7 @@ bash -lc "cmake-clean cmake-msvc-build"
 
 ## 重新配置 CMake 项目
 
-`CMakeLists.txt` 有修改时**必须**先跑：
+构建目录匹配工具链且 `CMakeLists.txt` 有修改时，**必须**先运行以下命令。
 
 ```bash
 bash -lc "cmake-reconfigure cmake-msvc-build"
