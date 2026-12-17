@@ -66,6 +66,14 @@ Among the remaining open nodes, find nodes with **in-degree 0** (no still-open u
 
 Tell the user: "The issue X you provided depends on Y (and Y depends on Z, which is the open root) -> this run will only handle Z and then stop; X requires another run later." If `TARGET` is the user-provided key, explicitly say "There are no unfinished upstream dependencies, so I will handle it directly."
 
+### 2.25 Verify The Target Before Starting Work
+
+Check `TARGET`'s description, acceptance criteria, comments, and relevant attachments against current behavior and project scope. Use read-only checks on the main development branch. Reproduce a reported defect when feasible or confirm it with concrete evidence from code, tests, or logs. For a feature request, verify that the requested capability is missing and in scope. For a parent awaiting closeout, apply step 2.5's status rules without reopening completed subtasks for investigation.
+
+- **Valid.** Record the evidence and continue to step 2.5. Only verified issues may proceed to worktree creation, planning, splitting, or implementation.
+- **Invalid, duplicate, already resolved, or out of scope.** Use `/jira` to explain the evidence in a Chinese comment and link the original issue or fix where applicable. List available transitions, return or close `TARGET` with the appropriate resolution, verify the resulting status, and report it to the user. If no suitable transition is available or the write fails, report the blocker. End the run here.
+- **Inconclusive.** A failed reproduction alone does not prove invalidity. Leave the status unchanged, request the missing evidence in a Chinese comment, report the blocker, and stop.
+
 ### 2.5 Parent Closeout Shortcut (Short-Circuit Later Steps When Applicable)
 
 **Trigger conditions (all must be true)**:
